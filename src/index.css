@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand: #9638F5. White text on brand passes WCAG AA (≈5:1). */
+  --color-brand-50: #f6effe;
+  --color-brand-100: #ecdcfd;
+  --color-brand-200: #d9b9fb;
+  --color-brand-300: #c08cf9;
+  --color-brand: #9638f5;
+  --color-brand-600: #8122e3;
+  --color-brand-700: #6c1bc0;
+
+  --color-ink: #0a0a0a;
+  --color-muted: #f7f7f7;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink font-sans antialiased; }
+::selection { background: var(--color-brand-100); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+@utility animate-marquee { animation: marquee 30s linear infinite; }
+@utility animate-spin-slow { animation: spin-slow 8s linear infinite; }
+@utility animate-float { animation: float 4s ease-in-out infinite; }
+@utility animate-rays { animation: spin-slow 24s linear infinite; }
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+}
+
+@utility heading-xl {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: clamp(2.75rem, 7vw, 5rem);
+}
+@utility heading-lg {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.dot-grid {
+  background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+}
+
+/* ---------- Hero workflow ("automation") animation ---------- */
+
+@keyframes flow-card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes flow-draw { to { stroke-dashoffset: 0; } }
+@keyframes flow-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flow-pop {
+  0% { opacity: 0; transform: scale(0); }
+  70% { opacity: 1; transform: scale(1.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes flow-pulse-forward {
+  0% { stroke-dashoffset: 0.12; opacity: 0; }
+  2% { opacity: 1; }
+  20% { opacity: 1; }
+  24%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes flow-pulse-reverse {
+  0% { stroke-dashoffset: -1; opacity: 0; }
+  2% { opacity: 1; }
+  20% { opacity: 1; }
+  24%, 100% { stroke-dashoffset: 0.12; opacity: 0; }
+}
+
+.flow-card { animation: flow-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.flow-hidden { opacity: 0; }
+.flow-draw { stroke-dasharray: 1 1; animation: flow-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.flow-draw-forward { stroke-dashoffset: 1; }
+.flow-draw-reverse { stroke-dashoffset: -1; }
+.flow-fade { animation: flow-fade 0.3s ease-out both; }
+.flow-pop { animation: flow-pop 0.45s ease-out both; }
+.flow-pulse {
+  stroke-dasharray: 0.12 1.2;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgb(150 56 245 / 0.6));
+  animation-duration: var(--pulse-cycle, 5s);
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+}
+.flow-pulse-forward { animation-name: flow-pulse-forward; }
+.flow-pulse-reverse { animation-name: flow-pulse-reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-card, .flow-draw, .flow-fade, .flow-pop { animation: none; opacity: 1; stroke-dashoffset: 0; }
+  .flow-pulse { display: none; }
+  .animate-marquee, .animate-float, .animate-spin-slow, .animate-rays { animation: none; }
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+.reveal-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Word-by-word heading reveal */
+@keyframes word-up {
+  from { opacity: 0; transform: translateY(0.5em); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.word-up { animation: word-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .word-up { animation: none; } }
+
+/* Plan cards re-entering after a tab switch */
+@keyframes tab-swap {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.tab-swap { animation: tab-swap 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .tab-swap { animation: none; } }
+
+/* ---------- Project visuals (Our Work) ---------- */
+/* Animations only run once the card is revealed (.reveal-in on an ancestor). */
+@keyframes pv-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes pv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pv-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes pv-slide { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pv-tile { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes pv-cart { from { opacity: 0; transform: translate(16px, 16px) scale(0.92); } to { opacity: 1; transform: none; } }
+
+.pv-draw { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.pv-grow { transform-origin: bottom; transform: scaleY(0); }
+.pv-slide { transform-origin: left; transform: scaleX(0); }
+.pv-tile, .pv-cart { opacity: 0; }
+
+.reveal-in .pv-float { animation: pv-float 6s ease-in-out infinite; }
+.reveal-in .pv-draw { animation: pv-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards; }
+.reveal-in .pv-grow { animation: pv-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.reveal-in .pv-slide { animation: pv-slide 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.reveal-in .pv-tile { animation: pv-tile 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.reveal-in .pv-cart { animation: pv-cart 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-draw { stroke-dashoffset: 0; }
+  .pv-grow, .pv-slide { transform: none; }
+  .pv-tile, .pv-cart { opacity: 1; }
+  .reveal-in .pv-float, .reveal-in .pv-draw, .reveal-in .pv-grow, .reveal-in .pv-slide, .reveal-in .pv-tile, .reveal-in .pv-cart { animation: none; }
+}
+
+/* Dribbble banner background blobs */
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(6%, -8%) scale(1.1); }
+  66% { transform: translate(-5%, 6%) scale(0.95); }
+}
+.blob { animation: blob-drift 14s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+
+/* Breach to Patch terminal: lines appear one after another */
+@keyframes term-line {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.term-line { opacity: 0; animation: term-line 0.35s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .term-line { opacity: 1; animation: none; } }
+
+/* Lightbox + lab-card stripes */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoom-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes stripes { from { background-position: 0 0; } to { background-position: 17px 0; } }
