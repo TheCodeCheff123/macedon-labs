@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { ArticleCard, FeaturedArticleCard } from '../components/Article'
 import Cta from '../components/Cta'

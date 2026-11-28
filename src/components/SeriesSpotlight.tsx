@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { collectionPath } from '../data/articles'
 import { seriesArticles, shippingSeries } from '../data/series'
 import { ArrowRight, Eyebrow, Reveal } from './ui'
@@ -24,7 +24,7 @@ export default function SeriesSpotlight({ variant = 'home' }: { variant?: 'home'
               <Eyebrow className="mb-3">From Breach to Patch</Eyebrow>
               <h2 className="text-[30px] leading-tight font-semibold tracking-tight md:text-[40px]">Security, explained like a human would.</h2>
             </div>
-            <Link to={collectionPath.security} className="group inline-flex items-center gap-1.5 text-[15px] font-medium hover:text-brand">
+            <Link href={collectionPath.security} className="group inline-flex items-center gap-1.5 text-[15px] font-medium hover:text-brand">
               All security guides
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -37,7 +37,7 @@ export default function SeriesSpotlight({ variant = 'home' }: { variant?: 'home'
             <span aria-hidden className="pointer-events-none absolute -right-24 -bottom-24 -z-10 size-80 rounded-full bg-brand/30 blur-3xl transition-opacity duration-500 group-hover:opacity-80" />
 
             {/* Thumbnail */}
-            <Link to={href(intro.slug)} aria-label={`Read ${shippingSeries.title}`} className="relative block overflow-hidden md:m-3 md:rounded-2xl">
+            <Link href={href(intro.slug)} aria-label={`Read ${shippingSeries.title}`} className="relative block overflow-hidden md:m-3 md:rounded-2xl">
               <img
                 src={shippingSeries.thumb}
                 alt={`${shippingSeries.title} — ${shippingSeries.subtitle}`}
@@ -59,7 +59,7 @@ export default function SeriesSpotlight({ variant = 'home' }: { variant?: 'home'
                 {parts.map((a) => (
                   <li key={a.slug}>
                     <Link
-                      to={href(a.slug)}
+                      href={href(a.slug)}
                       className="group/part -mx-2 flex items-center gap-3 rounded-lg px-2 py-1.5 text-[14px] text-white/75 transition-colors hover:bg-white/5 hover:text-white"
                     >
                       <span className="font-mono text-[11px] text-brand-300">0{a.series!.part}</span>
@@ -71,7 +71,7 @@ export default function SeriesSpotlight({ variant = 'home' }: { variant?: 'home'
               </ol>
 
               <Link
-                to={href(intro.slug)}
+                href={href(intro.slug)}
                 className="mt-6 inline-flex items-center gap-2 self-start rounded-lg bg-white px-5 py-3 text-[14px] font-medium text-ink transition-colors hover:bg-brand hover:text-white"
               >
                 Start reading

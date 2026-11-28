@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { assets, fixedPlans, mailto, retainerPlans, type FeatureGroup, type Plan } from '../data/content'
 import { Button, Check, Eyebrow, Reveal } from './ui'

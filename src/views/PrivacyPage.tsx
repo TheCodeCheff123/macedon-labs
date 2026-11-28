@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { ArticleBody } from '../components/Article'
 import type { Block } from '../data/articles'
 import { BRAND_NAME, CONTACT_EMAIL, mailto } from '../data/content'
@@ -37,7 +36,7 @@ const blocks: Block[] = [
     t: 'ul',
     items: [
       '**Basic technical data.** Like almost every website, the servers that host this site may record standard technical information — such as your IP address, browser type and the pages requested — to keep the site running and secure.',
-      '**Fonts.** This site loads fonts from Google Fonts, which means your browser connects to Google’s servers and shares your IP address with them. Google’s own privacy policy applies to that connection.',
+      '**Fonts.** Our fonts are served from this website itself, so loading them doesn’t send your information to Google or any other font provider.',
       '**No advertising trackers.** This site does not use advertising cookies, tracking pixels or analytics that build a profile of you.',
     ],
   },
@@ -141,13 +140,6 @@ const blocks: Block[] = [
 ]
 
 export default function PrivacyPage() {
-  useEffect(() => {
-    document.title = `Privacy Policy — ${BRAND_NAME}`
-    return () => {
-      document.title = `${BRAND_NAME} — Design partner for founders`
-    }
-  }, [])
-
   return (
     <section className="pt-14 pb-20 md:pt-20 md:pb-28">
       <div className="container-page max-w-[760px]">

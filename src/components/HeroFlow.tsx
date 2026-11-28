@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { assets } from '../data/content'
 import LogoField from './LogoField'

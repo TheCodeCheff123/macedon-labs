@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { products, SDG, statusLabel, type Product, type ProductStatus, type SdgNumber } from '../data/products'
 import { ArrowRight, BrandMark, Eyebrow, Reveal } from './ui'
 
@@ -121,7 +121,7 @@ function ProductCard({ p, index }: { p: Product; index: number }) {
 
           <div className="mt-auto flex h-12 items-end justify-between gap-3 text-[13px] font-medium">
             {/* Stretched link: the whole card opens the product page */}
-            <Link to={`/products/${p.slug}`} className="inline-flex h-[26px] items-center gap-1.5 after:absolute after:inset-0 after:content-[''] group-hover:text-brand">
+            <Link href={`/products/${p.slug}`} className="inline-flex h-[26px] items-center gap-1.5 after:absolute after:inset-0 after:content-[''] group-hover:text-brand">
               {building ? 'Peek inside' : 'Case study'}
               <ArrowRight className="size-3 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>

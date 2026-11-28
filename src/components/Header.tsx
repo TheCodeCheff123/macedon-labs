@@ -1,9 +1,13 @@
+'use client'
+
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { brand, BRAND_NAME, mailto, navLinks } from '../data/content'
 import { ArrowRight, Button, SectionLink } from './ui'
 
 function NavItem({ label, to, onClick, mobile }: { label: string; to: string; onClick?: () => void; mobile?: boolean }) {
+  const pathname = usePathname()
   const base = mobile ? 'text-lg' : 'text-[14px]'
   // In-page anchors (e.g. "#faq") stay plain links; routes use NavLink for active state.
   if (to.startsWith('mailto:')) {
@@ -20,15 +24,17 @@ function NavItem({ label, to, onClick, mobile }: { label: string; to: string; on
       </SectionLink>
     )
   }
+  // Active for the exact page and anything below it (e.g. /blog/some-article); Home only on "/".
+  const isActive = to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`)
   return (
-    <NavLink
-      to={to}
-      end={to === '/'}
+    <Link
+      href={to}
       onClick={onClick}
-      className={({ isActive }) => `${base} transition-colors hover:text-brand ${isActive ? 'text-brand' : 'text-ink'}`}
+      aria-current={isActive ? 'page' : undefined}
+      className={`${base} transition-colors hover:text-brand ${isActive ? 'text-brand' : 'text-ink'}`}
     >
       {label}
-    </NavLink>
+    </Link>
   )
 }
 
@@ -39,7 +45,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50">
       <Link
-        to="/pricing"
+        href="/pricing"
         className="group flex items-center justify-center gap-2 bg-brand px-4 py-2 text-[13px] font-medium text-white"
       >
         <span>
@@ -49,7 +55,7 @@ export default function Header() {
       </Link>
       <nav className="border-b border-neutral-100 bg-white/90 backdrop-blur">
         <div className="container-page flex h-[70px] items-center justify-between">
-          <Link to="/" aria-label={`${BRAND_NAME} home`} onClick={close}>
+          <Link href="/" aria-label={`${BRAND_NAME} home`} onClick={close}>
             <img src={brand.logo} alt={BRAND_NAME} className="h-[30px] w-auto md:h-9" />
           </Link>
 

@@ -1,4 +1,4 @@
-const file = (f: string) => `${import.meta.env.BASE_URL}products/${f}`
+const file = (f: string) => `/products/${f}`
 
 /** UN Sustainable Development Goals, with their official colours. */
 export const SDG = {

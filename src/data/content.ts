@@ -1,5 +1,5 @@
 // Images are self-hosted in public/images.
-const BASE = `${import.meta.env.BASE_URL}images`
+const BASE = `/images`
 export const asset = (path: string) => `${BASE}/${path}`
 
 export const BRAND_NAME = 'MacedonLabs'
@@ -17,7 +17,7 @@ export const socials = {
 }
 
 /** MacedonLabs brand files live in public/brand. */
-const brandFile = (f: string) => `${import.meta.env.BASE_URL}brand/${f}`
+const brandFile = (f: string) => `/brand/${f}`
 export const brand = {
   /** Purple icon + dark wordmark — for light backgrounds */
   logo: brandFile('logo-color.png'),
