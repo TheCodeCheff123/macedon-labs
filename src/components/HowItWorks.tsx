@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { assets } from '../data/content'
 import { Button, Eyebrow, WordHeading } from './ui'

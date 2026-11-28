@@ -1,6 +1,6 @@
 import type { Article } from './articles'
 
-const img = (f: string) => `${import.meta.env.BASE_URL}series/${f}`
+const img = (f: string) => `/series/${f}`
 
 export const shippingSeries = {
   id: 'shipping-without-a-shield',

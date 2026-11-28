@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { assets, faqs, mailto } from '../data/content'
 import { Button, Chevron, Eyebrow } from './ui'

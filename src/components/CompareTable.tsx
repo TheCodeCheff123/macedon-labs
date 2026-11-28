@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { mailto, type CompareCell, type CompareTableData, type Plan } from '../data/content'
 import { Check, Chevron } from './ui'

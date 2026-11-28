@@ -1,9 +1,11 @@
+'use client'
+
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import Link from 'next/link'
 import { ArticleBody, ArticleCard, ArticleCover, ArticleMeta, partLabel } from '../components/Article'
 import Cta from '../components/Cta'
 import { ArrowLeft, Reveal } from '../components/ui'
-import { collectionName, collectionPath, slugify, type Collection } from '../data/articles'
+import { collectionPath, slugify, type Collection } from '../data/articles'
 import { blogArticles } from '../data/blog'
 import { BRAND_NAME } from '../data/content'
 import { securityArticles } from '../data/security'
@@ -103,21 +105,14 @@ function CopyLink() {
   )
 }
 
-export default function ArticlePage({ collection }: { collection: Collection }) {
-  const { slug } = useParams()
+export default function ArticlePage({ collection, slug }: { collection: Collection; slug: string }) {
   const list = sources[collection]
   const article = list.find((a) => a.slug === slug)
   const bodyRef = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    document.title = article ? `${article.title} — ${BRAND_NAME}` : `${collectionName[collection]} — ${BRAND_NAME}`
-    return () => {
-      document.title = `${BRAND_NAME} — Design partner for founders`
-    }
-  }, [article, collection])
 
   const back = (
-    <Link to={collectionPath[collection]} className="group inline-flex items-center gap-2 text-[14px] text-neutral-500 transition-colors hover:text-brand">
+    <Link href={collectionPath[collection]} className="group inline-flex items-center gap-2 text-[14px] text-neutral-500 transition-colors hover:text-brand">
       <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
       {collection === 'blog' ? 'All articles' : 'All Breach to Patch guides'}
     </Link>
@@ -187,7 +182,7 @@ export default function ArticlePage({ collection }: { collection: Collection }) 
         <div className="container-page">
           <div className="flex items-end justify-between gap-4">
             <h2 className="text-[30px] leading-tight font-semibold tracking-tight md:text-[38px]">Keep reading</h2>
-            <Link to={collectionPath[collection]} className="text-[14px] font-medium hover:text-brand">
+            <Link href={collectionPath[collection]} className="text-[14px] font-medium hover:text-brand">
               See all →
             </Link>
           </div>

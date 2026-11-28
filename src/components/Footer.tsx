@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { brand, BRAND_NAME, CONTACT_EMAIL, mailto, socials } from '../data/content'
 import { ArrowRight, BrandMark } from './ui'
@@ -43,11 +43,11 @@ export default function Footer() {
       <div className="container-page">
         <div className="grid gap-10 md:grid-cols-3">
           <ul className="space-y-1 text-xl">
-            <li><Link to="/" className="transition-colors hover:text-brand-300">Home</Link></li>
-            <li><Link to="/pricing" className="transition-colors hover:text-brand-300">Pricing</Link></li>
-            <li><Link to="/work" className="transition-colors hover:text-brand-300">Our Work</Link></li>
-            <li><Link to="/blog" className="transition-colors hover:text-brand-300">Blog</Link></li>
-            <li><Link to="/breach-to-patch" className="transition-colors hover:text-brand-300">Breach to Patch</Link></li>
+            <li><Link href="/" className="transition-colors hover:text-brand-300">Home</Link></li>
+            <li><Link href="/pricing" className="transition-colors hover:text-brand-300">Pricing</Link></li>
+            <li><Link href="/work" className="transition-colors hover:text-brand-300">Our Work</Link></li>
+            <li><Link href="/blog" className="transition-colors hover:text-brand-300">Blog</Link></li>
+            <li><Link href="/breach-to-patch" className="transition-colors hover:text-brand-300">Breach to Patch</Link></li>
             <li><a href={mailto('Referral')} className="text-neutral-500 transition-colors hover:text-brand-300">Referral</a></li>
           </ul>
 
@@ -95,7 +95,7 @@ export default function Footer() {
             <br />
             All rights reserved
           </p>
-          <Link to="/privacy" className="transition-colors hover:text-brand-300 md:text-center">Privacy Policy</Link>
+          <Link href="/privacy" className="transition-colors hover:text-brand-300 md:text-center">Privacy Policy</Link>
           <p className="md:text-right">Made with care.</p>
         </div>
 

@@ -1,5 +1,7 @@
+'use client'
+
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import Link from 'next/link'
 import Cta from '../components/Cta'
 import { BrowserShot, ExternalIcon, SdgBadge, StatusPill } from '../components/Shipped'
 import { ArrowLeft, ArrowRight, Reveal } from '../components/ui'
@@ -116,19 +118,12 @@ function Gallery({ p }: { p: Product }) {
   )
 }
 
-export default function ProductPage() {
-  const { slug } = useParams()
+export default function ProductPage({ slug }: { slug: string }) {
   const p = products.find((x) => x.slug === slug)
 
-  useEffect(() => {
-    document.title = p ? `${p.name} — ${BRAND_NAME}` : BRAND_NAME
-    return () => {
-      document.title = `${BRAND_NAME} — Design partner for founders`
-    }
-  }, [p])
 
   const back = (
-    <Link to="/#shipped" className="group inline-flex items-center gap-2 text-[14px] text-neutral-500 transition-colors hover:text-brand">
+    <Link href="/#shipped" className="group inline-flex items-center gap-2 text-[14px] text-neutral-500 transition-colors hover:text-brand">
       <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
       Everything we’ve shipped
     </Link>
@@ -304,7 +299,7 @@ export default function ProductPage() {
 
       {/* Next project */}
       <section className="container-page py-16 md:py-20">
-        <Link to={`/products/${next.slug}`} className="group flex items-center justify-between gap-6 rounded-3xl border border-neutral-200 p-7 transition-colors hover:border-brand md:p-10">
+        <Link href={`/products/${next.slug}`} className="group flex items-center justify-between gap-6 rounded-3xl border border-neutral-200 p-7 transition-colors hover:border-brand md:p-10">
           <div>
             <p className="text-[13px] text-neutral-500">Next project</p>
             <p className="mt-1 flex items-center gap-3 text-[32px] font-semibold tracking-tight md:text-[44px]">

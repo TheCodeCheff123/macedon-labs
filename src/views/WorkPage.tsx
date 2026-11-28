@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef, useState, type MouseEvent } from 'react'
 import Cta from '../components/Cta'
 import ProjectVisual from '../components/ProjectVisual'

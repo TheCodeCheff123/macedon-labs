@@ -1,5 +1,8 @@
+'use client'
+
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { brand } from '../data/content'
 
 type ButtonProps = ComponentProps<'a'> & {
@@ -14,7 +17,7 @@ type ButtonProps = ComponentProps<'a'> & {
  * page, otherwise goes to the home page section.
  */
 export function useSectionLink() {
-  const navigate = useNavigate()
+  const router = useRouter()
   return (hash: string) => (e: { preventDefault: () => void }) => {
     if (!hash.startsWith('#')) return
     const el = document.querySelector(hash)
@@ -23,7 +26,7 @@ export function useSectionLink() {
       el.scrollIntoView({ behavior: 'smooth' })
       history.replaceState(null, '', hash)
     } else {
-      navigate('/' + hash)
+      router.push('/' + hash)
     }
   }
 }
@@ -60,7 +63,7 @@ export function Button({ variant = 'dark', icon, to, className = '', children, .
   const cls = `group ${base} ${styles} ${className}`
   if (to) {
     return (
-      <Link to={to} className={cls} onClick={rest.onClick}>
+      <Link href={to} className={cls} onClick={rest.onClick}>
         {content}
       </Link>
     )

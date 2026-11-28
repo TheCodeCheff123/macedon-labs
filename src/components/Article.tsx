@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import {
   collectionPath,
   formatDate,
@@ -127,7 +127,7 @@ export function ArticleMeta({ article, light }: { article: Article; light?: bool
 
 export function ArticleCard({ article, collection }: { article: Article; collection: Collection }) {
   return (
-    <Link to={`${collectionPath[collection]}/${article.slug}`} className="group flex h-full flex-col">
+    <Link href={`${collectionPath[collection]}/${article.slug}`} className="group flex h-full flex-col">
       <ArticleCover cover={article.cover} collection={collection} image={article.image} badge={partLabel(article)} className="aspect-[16/10] rounded-2xl" />
       <div className="mt-5 flex flex-1 flex-col">
         <ArticleMeta article={article} />
@@ -147,7 +147,7 @@ export function ArticleCard({ article, collection }: { article: Article; collect
 export function FeaturedArticleCard({ article, collection }: { article: Article; collection: Collection }) {
   return (
     <Link
-      to={`${collectionPath[collection]}/${article.slug}`}
+      href={`${collectionPath[collection]}/${article.slug}`}
       className="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-3 transition-all duration-500 hover:border-brand-200 hover:shadow-[0_30px_60px_-30px_rgb(150_56_245/0.35)] md:grid-cols-[1.25fr_1fr] md:gap-10"
     >
       <ArticleCover cover={article.cover} collection={collection} image={article.image} badge={partLabel(article)} size="lg" className="aspect-[16/10] rounded-2xl" />
@@ -336,7 +336,7 @@ export function SeriesNav({ currentSlug }: { currentSlug?: string }) {
           return (
             <li key={a.slug} className="border-t border-neutral-200 first:border-t-0">
               <Link
-                to={`${collectionPath.security}/${a.slug}`}
+                href={`${collectionPath.security}/${a.slug}`}
                 aria-current={current ? 'page' : undefined}
                 className={`group flex items-center gap-4 px-5 py-3.5 transition-colors ${current ? 'bg-brand-50' : 'hover:bg-neutral-50'}`}
               >
