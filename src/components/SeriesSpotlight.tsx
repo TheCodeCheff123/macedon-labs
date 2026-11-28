@@ -32,7 +32,7 @@ export default function SeriesSpotlight({ variant = 'home' }: { variant?: 'home'
         )}
 
         <Reveal>
-          <article className="group relative isolate grid overflow-hidden rounded-3xl bg-ink text-white ring-1 ring-white/5 transition-shadow duration-500 hover:shadow-[0_30px_70px_-30px_rgb(150_56_245/0.6)] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)]">
+          <article className="group relative isolate grid overflow-hidden rounded-3xl bg-ink text-snow ring-1 ring-snow/5 transition-shadow duration-500 hover:shadow-[0_30px_70px_-30px_rgb(150_56_245/0.6)] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)]">
             {/* soft brand glow */}
             <span aria-hidden className="pointer-events-none absolute -right-24 -bottom-24 -z-10 size-80 rounded-full bg-brand/30 blur-3xl transition-opacity duration-500 group-hover:opacity-80" />
 
@@ -53,14 +53,14 @@ export default function SeriesSpotlight({ variant = 'home' }: { variant?: 'home'
             <div className="flex flex-col p-6 md:py-8 md:pr-8 md:pl-5">
               <p className="font-mono text-[11px] tracking-wider text-brand-200 uppercase">CyberSec series</p>
               <h3 className="mt-2 text-[26px] leading-tight font-semibold tracking-tight md:text-[30px]">{shippingSeries.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/60">{shippingSeries.subtitle}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-snow/60">{shippingSeries.subtitle}</p>
 
               <ol className="mt-5 space-y-0.5">
                 {parts.map((a) => (
                   <li key={a.slug}>
                     <Link
                       href={href(a.slug)}
-                      className="group/part -mx-2 flex items-center gap-3 rounded-lg px-2 py-1.5 text-[14px] text-white/75 transition-colors hover:bg-white/5 hover:text-white"
+                      className="group/part -mx-2 flex items-center gap-3 rounded-lg px-2 py-1.5 text-[14px] text-snow/75 transition-colors hover:bg-snow/5 hover:text-snow"
                     >
                       <span className="font-mono text-[11px] text-brand-300">0{a.series!.part}</span>
                       <span className="flex-1 truncate">{shortTitle(a.title)}</span>
@@ -72,7 +72,7 @@ export default function SeriesSpotlight({ variant = 'home' }: { variant?: 'home'
 
               <Link
                 href={href(intro.slug)}
-                className="mt-6 inline-flex items-center gap-2 self-start rounded-lg bg-white px-5 py-3 text-[14px] font-medium text-ink transition-colors hover:bg-brand hover:text-white"
+                className="mt-6 inline-flex items-center gap-2 self-start rounded-lg bg-white px-5 py-3 text-[14px] font-medium text-ink transition-colors hover:bg-brand hover:text-snow"
               >
                 Start reading
                 <ArrowRight className="size-3.5" />

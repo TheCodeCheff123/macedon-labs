@@ -55,7 +55,7 @@ export default function BlogPage() {
                   aria-selected={filter === c}
                   onClick={() => setFilter(c)}
                   className={`shrink-0 rounded-full border px-4 py-2 text-[14px] transition-all duration-300 ${
-                    filter === c ? 'border-ink bg-ink text-white' : 'border-neutral-200 text-neutral-700 hover:border-brand hover:text-brand'
+                    filter === c ? 'border-ink bg-ink text-snow' : 'border-neutral-200 text-neutral-700 hover:border-brand hover:text-brand'
                   }`}
                 >
                   {c}

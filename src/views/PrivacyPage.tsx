@@ -155,7 +155,7 @@ export default function PrivacyPage() {
         </div>
         <a
           href={mailto('Privacy request')}
-          className="mt-10 inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-brand"
+          className="mt-10 inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-[15px] font-medium text-snow transition-colors hover:bg-brand dark:bg-brand dark:hover:bg-brand-600"
         >
           Email us about your data
         </a>

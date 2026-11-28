@@ -39,7 +39,7 @@ function DribbbleBanner() {
       href={DRIBBBLE_URL}
       target="_blank"
       rel="noreferrer"
-      className="group relative isolate flex flex-col gap-8 overflow-hidden rounded-3xl bg-ink p-7 text-white transition-transform duration-500 hover:-translate-y-1 md:flex-row md:items-center md:justify-between md:p-10"
+      className="group relative isolate flex flex-col gap-8 overflow-hidden rounded-3xl bg-ink p-7 text-snow transition-transform duration-500 hover:-translate-y-1 md:flex-row md:items-center md:justify-between md:p-10"
     >
       {/* drifting colour blobs */}
       <span aria-hidden className="blob absolute -top-24 -left-16 -z-10 size-72 rounded-full bg-brand/50 blur-3xl" />
@@ -54,14 +54,14 @@ function DribbbleBanner() {
           <DribbbleIcon className="size-8 transition-transform duration-[1.2s] ease-out group-hover:rotate-[360deg] md:size-9" />
         </span>
         <div>
-          <p className="text-[13px] text-white/60">Sketches, experiments and finished work</p>
+          <p className="text-[13px] text-snow/60">Sketches, experiments and finished work</p>
           <h2 className="mt-1 text-[26px] leading-tight font-semibold tracking-tight md:text-[34px]">
             View more projects on Dribbble
           </h2>
         </div>
       </div>
 
-      <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-white px-6 py-3.5 text-[15px] font-medium text-ink transition-colors duration-300 group-hover:bg-brand group-hover:text-white md:self-auto">
+      <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-white px-6 py-3.5 text-[15px] font-medium text-ink transition-colors duration-300 group-hover:bg-brand group-hover:text-snow md:self-auto">
         View on Dribbble
         <ExternalArrow className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
@@ -151,7 +151,7 @@ function ProjectCard({ project, featured, index }: { project: Project; featured?
           className="mt-6 inline-flex items-center gap-2 text-[14px] font-medium text-ink transition-colors hover:text-brand"
         >
           Have something similar in mind?
-          <span className="flex size-7 items-center justify-center rounded-full bg-neutral-100 transition-all duration-300 group-hover:bg-brand group-hover:text-white">
+          <span className="flex size-7 items-center justify-center rounded-full bg-neutral-100 transition-all duration-300 group-hover:bg-brand group-hover:text-snow">
             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:-rotate-45" />
           </span>
         </a>
@@ -210,7 +210,7 @@ export default function WorkPage() {
                     onClick={() => setFilter(f)}
                     className={`shrink-0 rounded-full border px-4 py-2 text-[14px] transition-all duration-300 ${
                       filter === f
-                        ? 'border-ink bg-ink text-white'
+                        ? 'border-ink bg-ink text-snow'
                         : 'border-neutral-200 text-neutral-700 hover:border-brand hover:text-brand'
                     }`}
                   >

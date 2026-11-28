@@ -38,7 +38,7 @@ export default function Faq() {
                   {f.q}
                   <span
                     className={`flex size-7 shrink-0 items-center justify-center rounded-full transition-all ${
-                      isOpen ? 'rotate-180 bg-brand text-white' : 'bg-neutral-100 text-ink'
+                      isOpen ? 'rotate-180 bg-brand text-snow' : 'bg-neutral-100 text-ink'
                     }`}
                   >
                     <Chevron className="size-4" />

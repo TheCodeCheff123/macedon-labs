@@ -8,7 +8,7 @@ export function StatusPill({ status, dark }: { status: ProductStatus; dark?: boo
   return (
     <span
       className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[12px] font-medium backdrop-blur ${
-        dark ? 'bg-white/10 text-white' : 'bg-white/80 text-ink ring-1 ring-black/5'
+        dark ? 'bg-snow/10 text-snow' : 'bg-white/80 text-ink ring-1 ring-black/5'
       }`}
     >
       <span className="relative flex size-2">
@@ -45,8 +45,8 @@ export function ExternalIcon({ className = '' }: { className?: string }) {
 /** Screenshot inside a browser frame. */
 export function BrowserShot({ src, alt, dark, className = '' }: { src: string; alt: string; dark?: boolean; className?: string }) {
   return (
-    <div className={`overflow-hidden rounded-xl shadow-[0_30px_60px_-25px_rgba(10,10,10,0.45)] ring-1 ${dark ? 'bg-[#16161d] ring-white/10' : 'bg-white ring-black/5'} ${className}`}>
-      <div className={`flex items-center gap-1.5 px-3 py-2 ${dark ? 'border-b border-white/10' : 'border-b border-neutral-100'}`}>
+    <div className={`overflow-hidden rounded-xl shadow-[0_30px_60px_-25px_rgba(10,10,10,0.45)] ring-1 ${dark ? 'bg-[#16161d] ring-snow/10' : 'bg-white ring-black/5'} ${className}`}>
+      <div className={`flex items-center gap-1.5 px-3 py-2 ${dark ? 'border-b border-snow/10' : 'border-b border-neutral-100'}`}>
         <span className="size-2 rounded-full bg-[#ff5f57]" />
         <span className="size-2 rounded-full bg-[#febc2e]" />
         <span className="size-2 rounded-full bg-[#28c840]" />
@@ -73,7 +73,7 @@ function ProductCard({ p, index }: { p: Product; index: number }) {
           {shot && !building ? (
             // Screenshot peeking in from the bottom-right
             <div className="absolute top-[22%] left-[9%] w-[118%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-[4%] group-hover:-translate-y-[4%]">
-              <div className={`overflow-hidden rounded-tl-xl shadow-[0_20px_40px_-15px_rgba(10,10,10,0.5)] ring-1 ${p.dark ? 'ring-white/10' : 'ring-black/5'}`}>
+              <div className={`overflow-hidden rounded-tl-xl shadow-[0_20px_40px_-15px_rgba(10,10,10,0.5)] ring-1 ${p.dark ? 'ring-snow/10' : 'ring-black/5'}`}>
                 <div className={`flex gap-1 px-2.5 py-1.5 ${p.dark ? 'bg-[#16161d]' : 'bg-white'}`}>
                   <span className="size-1.5 rounded-full bg-[#ff5f57]" />
                   <span className="size-1.5 rounded-full bg-[#febc2e]" />
@@ -91,7 +91,7 @@ function ProductCard({ p, index }: { p: Product; index: number }) {
                 style={{ backgroundImage: `repeating-linear-gradient(-45deg, ${p.accent} 0 7px, transparent 7px 15px)` }}
               />
               <span
-                className="relative flex size-20 items-center justify-center rounded-2xl text-[40px] font-semibold text-white shadow-[0_14px_28px_-14px_var(--glow)] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
+                className="relative flex size-20 items-center justify-center rounded-2xl text-[40px] font-semibold text-snow shadow-[0_14px_28px_-14px_var(--glow)] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
                 style={{ background: p.accent }}
               >
                 {p.name[0]}

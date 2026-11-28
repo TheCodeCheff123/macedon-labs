@@ -82,10 +82,10 @@ function TestimonialsSection() {
             />
           </div>
         </div>
-        <button aria-label="Previous" onClick={() => scrollBy(-1)} className="flex size-11 items-center justify-center rounded-full bg-white transition-colors hover:bg-brand hover:text-white">
+        <button aria-label="Previous" onClick={() => scrollBy(-1)} className="flex size-11 items-center justify-center rounded-full bg-white transition-colors hover:bg-brand hover:text-snow">
           <ArrowLeft className="size-4" />
         </button>
-        <button aria-label="Next" onClick={() => scrollBy(1)} className="flex size-11 items-center justify-center rounded-full bg-white transition-colors hover:bg-brand hover:text-white">
+        <button aria-label="Next" onClick={() => scrollBy(1)} className="flex size-11 items-center justify-center rounded-full bg-white transition-colors hover:bg-brand hover:text-snow">
           <ArrowRight className="size-4" />
         </button>
       </div>

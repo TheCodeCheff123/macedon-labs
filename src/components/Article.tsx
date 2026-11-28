@@ -75,7 +75,7 @@ export function ArticleCover({
           className="absolute inset-0 size-full object-cover object-left transition-transform duration-[1.2s] ease-out group-hover:scale-105"
         />
         {badge && (
-          <span className="absolute top-3 right-3 rounded-full bg-black/60 px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-white backdrop-blur">
+          <span className="absolute top-3 right-3 rounded-full bg-black/60 px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-snow backdrop-blur">
             {badge}
           </span>
         )}
@@ -92,17 +92,17 @@ export function ArticleCover({
     >
       <div className="absolute inset-0 transition-transform duration-[1.2s] ease-out group-hover:scale-110" style={{ background: patterns[cover.pattern] }} />
       {/* soft light */}
-      <div className="absolute -top-1/3 -right-1/4 size-[80%] rounded-full bg-white/20 blur-3xl" />
+      <div className="absolute -top-1/3 -right-1/4 size-[80%] rounded-full bg-snow/20 blur-3xl" />
       {security && (
         <>
           <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(0_0_0/0.18)_0_1px,transparent_1px_3px)] mix-blend-overlay" />
-          <span className="absolute top-4 left-4 font-mono text-[11px] tracking-wider text-white/70">
+          <span className="absolute top-4 left-4 font-mono text-[11px] tracking-wider text-snow/70">
             <span className="text-[#4ade80]">●</span> breach → patch
           </span>
         </>
       )}
       <span
-        className={`absolute bottom-[6%] left-[6%] leading-none tracking-tight text-white transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 ${glyphSize} ${
+        className={`absolute bottom-[6%] left-[6%] leading-none tracking-tight text-snow transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 ${glyphSize} ${
           security ? 'font-mono font-bold' : 'font-semibold'
         }`}
       >
@@ -115,7 +115,7 @@ export function ArticleCover({
 /* ---------- Cards ---------- */
 export function ArticleMeta({ article, light }: { article: Article; light?: boolean }) {
   return (
-    <p className={`flex flex-wrap items-center gap-x-2 text-[13px] ${light ? 'text-white/60' : 'text-neutral-500'}`}>
+    <p className={`flex flex-wrap items-center gap-x-2 text-[13px] ${light ? 'text-snow/60' : 'text-neutral-500'}`}>
       <span className={`font-medium ${light ? 'text-brand-200' : 'text-brand'}`}>{article.category}</span>
       <span aria-hidden>·</span>
       <time dateTime={article.date}>{formatDate(article.date)}</time>
@@ -160,7 +160,7 @@ export function FeaturedArticleCard({ article, collection }: { article: Article;
         <p className="mt-4 text-[16px] leading-relaxed text-neutral-600">{article.excerpt}</p>
         <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium">
           Read article
-          <span className="flex size-8 items-center justify-center rounded-full bg-ink text-white transition-colors duration-300 group-hover:bg-brand">
+          <span className="flex size-8 items-center justify-center rounded-full bg-ink text-snow transition-colors duration-300 group-hover:bg-brand">
             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </span>
@@ -322,7 +322,7 @@ export function ArticleBody({ blocks, currentSlug }: { blocks: Block[]; currentS
 export function SeriesNav({ currentSlug }: { currentSlug?: string }) {
   return (
     <nav aria-label={`${shippingSeries.title} series`} className="my-8 overflow-hidden rounded-2xl border border-neutral-200">
-      <p className="flex items-center justify-between bg-ink px-5 py-3 font-mono text-[12px] tracking-wider text-white/70 uppercase">
+      <p className="flex items-center justify-between bg-ink px-5 py-3 font-mono text-[12px] tracking-wider text-snow/70 uppercase">
         <span>
           <span className="text-brand-300">●</span> {shippingSeries.title}
         </span>
@@ -345,7 +345,7 @@ export function SeriesNav({ currentSlug }: { currentSlug?: string }) {
                   {title.charAt(0).toUpperCase() + title.slice(1)}
                 </span>
                 {current ? (
-                  <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 text-[11px] font-medium text-white">Reading</span>
+                  <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 text-[11px] font-medium text-snow">Reading</span>
                 ) : (
                   <ArrowRight className="size-3.5 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-1 group-hover:text-brand" />
                 )}

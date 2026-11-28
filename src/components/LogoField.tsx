@@ -12,6 +12,8 @@ const SPACING = 24 // px between marks
 const BASE = 7 // resting mark size (px)
 const RADIUS = 170 // cursor influence radius (px)
 const GREY = '#c9c9cf'
+const GREY_DARK = '#3a3a44'
+const isDark = () => document.documentElement.classList.contains('dark')
 
 function tinted(img: HTMLImageElement, color: string, size: number) {
   const c = document.createElement('canvas')
@@ -154,11 +156,21 @@ export default function LogoField({ className = '' }: { className?: string }) {
     const img = new Image()
     img.src = brand.icon
     img.onload = () => {
-      grey = tinted(img, GREY, 64)
+      grey = tinted(img, isDark() ? GREY_DARK : GREY, 64)
       purple = img
       resize()
       start()
     }
+
+    // Re-tint the resting marks when the theme flips.
+    let wasDark = isDark()
+    const themeObserver = new MutationObserver(() => {
+      if (!purple || isDark() === wasDark) return
+      wasDark = isDark()
+      grey = tinted(img, isDark() ? GREY_DARK : GREY, 64)
+      resize()
+    })
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
@@ -175,6 +187,7 @@ export default function LogoField({ className = '' }: { className?: string }) {
 
     return () => {
       stop()
+      themeObserver.disconnect()
       ro.disconnect()
       io.disconnect()
       window.removeEventListener('pointermove', onMove)

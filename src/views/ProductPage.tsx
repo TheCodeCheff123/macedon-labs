@@ -41,10 +41,10 @@ function Lightbox({ items, index, onClose, onMove }: { items: NonNullable<Produc
         className={`max-h-[85vh] rounded-xl object-contain shadow-2xl [animation:zoom-in_0.35s_cubic-bezier(0.22,1,0.36,1)] ${item.kind === 'mobile' ? 'max-w-[min(90vw,420px)]' : 'max-w-[92vw]'}`}
         onClick={(e) => e.stopPropagation()}
       />
-      <p className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-4 py-1.5 text-[13px] text-white">
+      <p className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-snow/10 px-4 py-1.5 text-[13px] text-snow">
         {item.alt} · {index + 1}/{items.length}
       </p>
-      <button aria-label="Close" onClick={onClose} className="absolute top-5 right-5 flex size-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20">
+      <button aria-label="Close" onClick={onClose} className="absolute top-5 right-5 flex size-11 items-center justify-center rounded-full bg-snow/10 text-2xl text-snow hover:bg-snow/20">
         ×
       </button>
       {items.length > 1 && (
@@ -55,7 +55,7 @@ function Lightbox({ items, index, onClose, onMove }: { items: NonNullable<Produc
               e.stopPropagation()
               onMove(-1)
             }}
-            className="absolute top-1/2 left-4 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            className="absolute top-1/2 left-4 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-snow/10 text-snow hover:bg-snow/20"
           >
             <ArrowLeft className="size-5" />
           </button>
@@ -65,7 +65,7 @@ function Lightbox({ items, index, onClose, onMove }: { items: NonNullable<Produc
               e.stopPropagation()
               onMove(1)
             }}
-            className="absolute top-1/2 right-4 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            className="absolute top-1/2 right-4 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-snow/10 text-snow hover:bg-snow/20"
           >
             <ArrowRight className="size-5" />
           </button>
@@ -87,8 +87,8 @@ function Gallery({ p }: { p: Product }) {
     <section className="py-16 md:py-24" style={{ background: p.tint }}>
       <div className="container-page">
         <Reveal>
-          <h2 className={`text-[32px] font-semibold tracking-tight md:text-[40px] ${p.dark ? 'text-white' : ''}`}>Gallery</h2>
-          <p className={`mt-2 text-[15px] ${p.dark ? 'text-white/60' : 'text-neutral-600'}`}>Tap any screen to see it full size.</p>
+          <h2 className={`text-[32px] font-semibold tracking-tight md:text-[40px] ${p.dark ? 'text-snow' : ''}`}>Gallery</h2>
+          <p className={`mt-2 text-[15px] ${p.dark ? 'text-snow/60' : 'text-neutral-600'}`}>Tap any screen to see it full size.</p>
         </Reveal>
         <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1fr_0.55fr]">
           {desktop.map((g, i) => (
@@ -97,7 +97,7 @@ function Gallery({ p }: { p: Product }) {
                 <div className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:scale-[1.01]">
                   <BrowserShot src={g.src} alt={g.alt} dark={p.dark} />
                 </div>
-                <p className={`mt-3 text-[13px] ${p.dark ? 'text-white/60' : 'text-neutral-600'}`}>{g.alt}</p>
+                <p className={`mt-3 text-[13px] ${p.dark ? 'text-snow/60' : 'text-neutral-600'}`}>{g.alt}</p>
               </button>
             </Reveal>
           ))}
@@ -107,7 +107,7 @@ function Gallery({ p }: { p: Product }) {
                 <div className="rounded-[34px] bg-ink p-2 shadow-[0_30px_60px_-25px_rgba(10,10,10,0.5)] transition-transform duration-500 group-hover:-translate-y-1">
                   <img src={g.src} alt={g.alt} loading="lazy" className="block w-full rounded-[26px]" />
                 </div>
-                <p className={`mt-3 text-center text-[13px] ${p.dark ? 'text-white/60' : 'text-neutral-600'}`}>{g.alt}</p>
+                <p className={`mt-3 text-center text-[13px] ${p.dark ? 'text-snow/60' : 'text-neutral-600'}`}>{g.alt}</p>
               </button>
             </Reveal>
           ))}
@@ -169,7 +169,7 @@ export default function ProductPage({ slug }: { slug: string }) {
                   href={p.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-brand"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-[15px] font-medium text-snow transition-colors hover:bg-brand dark:bg-brand dark:hover:bg-brand-600"
                 >
                   {p.status === 'live' ? 'Visit live site' : 'See the preview'}
                   <ExternalIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -233,7 +233,7 @@ export default function ProductPage({ slug }: { slug: string }) {
                   {p.steps.map((s, i) => (
                     <Reveal as="li" key={s.title} delay={i * 120}>
                       <div className="h-full rounded-2xl bg-white p-7">
-                        <span className="flex size-10 items-center justify-center rounded-full text-[15px] font-semibold text-white" style={{ background: p.accent }}>
+                        <span className="flex size-10 items-center justify-center rounded-full text-[15px] font-semibold text-snow" style={{ background: p.accent }}>
                           {i + 1}
                         </span>
                         <h3 className="mt-5 text-[20px] font-semibold tracking-tight">{s.title}</h3>
@@ -280,11 +280,11 @@ export default function ProductPage({ slug }: { slug: string }) {
               <div className={`mt-10 grid gap-4 ${p.sdgs.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
                 {p.sdgs.map((s, i) => (
                   <Reveal key={s.goal} delay={i * 120}>
-                    <div className="h-full overflow-hidden rounded-2xl text-white" style={{ background: SDG[s.goal].color }}>
+                    <div className="h-full overflow-hidden rounded-2xl text-snow" style={{ background: SDG[s.goal].color }}>
                       <div className="p-7">
                         <p className="text-[56px] leading-none font-bold">{s.goal}</p>
                         <p className="mt-2 text-[18px] font-semibold">{SDG[s.goal].name}</p>
-                        <p className="mt-4 text-[15px] leading-relaxed text-white/90">{s.how}</p>
+                        <p className="mt-4 text-[15px] leading-relaxed text-snow/90">{s.how}</p>
                       </div>
                     </div>
                   </Reveal>
@@ -307,7 +307,7 @@ export default function ProductPage({ slug }: { slug: string }) {
               {next.name}
             </p>
           </div>
-          <span className="flex size-14 items-center justify-center rounded-full bg-ink text-white transition-all duration-300 group-hover:bg-brand group-hover:-rotate-45">
+          <span className="flex size-14 items-center justify-center rounded-full bg-ink text-snow transition-all duration-300 group-hover:bg-brand group-hover:-rotate-45">
             <ArrowRight className="size-5" />
           </span>
         </Link>

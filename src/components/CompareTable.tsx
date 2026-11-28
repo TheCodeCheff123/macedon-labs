@@ -12,7 +12,7 @@ function Cell({ value, highlighted }: { value: CompareCell; highlighted?: boolea
     return (
       <span
         className={`inline-flex size-6 items-center justify-center rounded-full ${
-          highlighted ? 'bg-brand text-white' : 'bg-neutral-100 text-ink'
+          highlighted ? 'bg-brand text-snow' : 'bg-neutral-100 text-ink'
         }`}
         aria-label="Included"
       >
@@ -55,7 +55,7 @@ export default function CompareTable({ plans, data }: { plans: Plan[]; data: Com
             aria-selected={mobilePlan === i}
             onClick={() => setMobilePlan(i)}
             className={`rounded-lg px-2 py-2 text-[13px] leading-tight transition-colors ${
-              mobilePlan === i ? (i === hi ? 'bg-brand text-white' : 'bg-ink text-white') : 'text-neutral-600'
+              mobilePlan === i ? (i === hi ? 'bg-brand text-snow' : 'bg-ink text-snow') : 'text-neutral-600'
             }`}
           >
             {p.name}
@@ -94,7 +94,7 @@ export default function CompareTable({ plans, data }: { plans: Plan[]; data: Com
                 href={mailto(`${p.name} plan`)}
                 className={`rounded-lg py-3 text-center text-[14px] transition-colors ${
                   i === hi
-                    ? 'bg-brand text-white hover:bg-brand-600'
+                    ? 'bg-brand text-snow hover:bg-brand-600'
                     : 'border border-neutral-200 hover:border-brand hover:text-brand'
                 }`}
               >

@@ -9,7 +9,7 @@ export default function Cta() {
           <img
             src={assets.ctaGrid}
             alt=""
-            className="pointer-events-none absolute top-0 right-0 h-full w-auto opacity-80"
+            className="pointer-events-none absolute top-0 right-0 h-full w-auto opacity-80 dark:opacity-25 dark:invert"
           />
           <p className="relative max-w-[460px] text-[15px] text-neutral-600 md:text-base">
             Got an idea you can’t stop thinking about? We’d love to hear it. Twenty minutes, no pitch deck, no pressure — just a
@@ -25,7 +25,7 @@ export default function Cta() {
             </h2>
             <a
               href={mailto('Booking a free 20-minute call')}
-              className="self-start rounded-lg bg-brand px-6 py-3.5 text-center text-[15px] font-medium text-white shadow-[0_10px_30px_-10px_rgb(150_56_245/0.7)] transition-colors hover:bg-brand-600 md:self-auto"
+              className="self-start rounded-lg bg-brand px-6 py-3.5 text-center text-[15px] font-medium text-snow shadow-[0_10px_30px_-10px_rgb(150_56_245/0.7)] transition-colors hover:bg-brand-600 md:self-auto"
             >
               Book a free call
             </a>

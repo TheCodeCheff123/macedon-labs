@@ -15,16 +15,16 @@ const lines: { text: string; tone: 'cmd' | 'bad' | 'work' | 'good' }[] = [
   { text: '✓  key rotated, secret scanning on', tone: 'good' },
   { text: '✓  access cleaned up', tone: 'good' },
 ]
-const toneClass = { cmd: 'text-white', bad: 'text-[#f87171]', work: 'text-brand-300', good: 'text-[#4ade80]' }
+const toneClass = { cmd: 'text-snow', bad: 'text-[#f87171]', work: 'text-brand-300', good: 'text-[#4ade80]' }
 
 function Terminal() {
   return (
-    <div className="w-full max-w-[460px] overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d12]/90 shadow-[0_40px_80px_-30px_rgb(150_56_245/0.5)] backdrop-blur">
-      <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+    <div className="w-full max-w-[460px] overflow-hidden rounded-2xl border border-snow/10 bg-[#0d0d12]/90 shadow-[0_40px_80px_-30px_rgb(150_56_245/0.5)] backdrop-blur">
+      <div className="flex items-center gap-1.5 border-b border-snow/10 px-4 py-3">
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span className="size-2.5 rounded-full bg-[#febc2e]" />
         <span className="size-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-3 font-mono text-[11px] text-white/40">breach-to-patch — zsh</span>
+        <span className="ml-3 font-mono text-[11px] text-snow/40">breach-to-patch — zsh</span>
       </div>
       <div className="space-y-2 p-5 font-mono text-[13px] leading-relaxed md:text-[14px]" aria-label="Example security audit finding and fixing three problems">
         {lines.map((l, i) => (
@@ -32,7 +32,7 @@ function Terminal() {
             {l.text}
           </p>
         ))}
-        <p className="term-line text-white/40" style={{ animationDelay: `${lines.length * 0.7}s` }}>
+        <p className="term-line text-snow/40" style={{ animationDelay: `${lines.length * 0.7}s` }}>
           $ <span className="inline-block h-[1.1em] w-2 translate-y-[0.2em] animate-pulse bg-brand-300" />
         </p>
       </div>
@@ -45,7 +45,7 @@ export default function SecurityPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink pt-16 pb-20 text-white md:pt-24 md:pb-28">
+      <section className="relative isolate overflow-hidden bg-ink pt-16 pb-20 text-snow md:pt-24 md:pb-28">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
@@ -53,7 +53,7 @@ export default function SecurityPage() {
         <span aria-hidden className="blob absolute -top-32 left-1/4 -z-10 size-[420px] rounded-full bg-brand/40 blur-3xl" />
         <div className="container-page grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <p className="word-up mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 font-mono text-[12px] tracking-wide text-white/70">
+            <p className="word-up mb-5 inline-flex items-center gap-2 rounded-full border border-snow/15 px-3 py-1 font-mono text-[12px] tracking-wide text-snow/70">
               <span className="size-1.5 rounded-full bg-[#4ade80]" /> Cybersecurity
             </p>
             <h1 className="heading-xl">
@@ -63,11 +63,11 @@ export default function SecurityPage() {
               </span>
               <AnimatedWords text="to Patch" start={160} />
             </h1>
-            <p className="word-up mt-6 max-w-[500px] text-[17px] leading-relaxed text-white/70" style={{ animationDelay: '400ms' }}>
+            <p className="word-up mt-6 max-w-[500px] text-[17px] leading-relaxed text-snow/70" style={{ animationDelay: '400ms' }}>
               Plain-English security for founders and small teams. How breaches actually happen — and the simple fixes
               that close the gaps before anyone finds them.
             </p>
-            <p className="word-up mt-4 text-[14px] text-white/50" style={{ animationDelay: '500ms' }}>
+            <p className="word-up mt-4 text-[14px] text-snow/50" style={{ animationDelay: '500ms' }}>
               No fear-mongering. No jargon. Just things you can do this week.
             </p>
           </div>

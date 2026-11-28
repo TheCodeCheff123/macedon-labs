@@ -119,12 +119,12 @@ function Mobile({ accent }: { accent: string }) {
         <div className="space-y-2 p-3 pt-7">
           <Bar w="45%" className="h-1.5" />
           <p className="text-[11px] font-semibold md:text-[13px]">Good morning</p>
-          <div className="rounded-xl p-2.5 text-white" style={{ background: accent }}>
+          <div className="rounded-xl p-2.5 text-snow" style={{ background: accent }}>
             <p className="text-[8px] opacity-80 md:text-[9px]">Next appointment</p>
             <p className="text-[10px] font-semibold md:text-[11px]">Today, 10:30</p>
             <div className="mt-2 flex items-center gap-1.5">
-              <span className="size-4 rounded-full bg-white/40" />
-              <span className="h-1.5 w-12 rounded-full bg-white/50" />
+              <span className="size-4 rounded-full bg-snow/40" />
+              <span className="h-1.5 w-12 rounded-full bg-snow/50" />
             </div>
           </div>
           {[0, 1, 2].map((i) => (
@@ -140,16 +140,16 @@ function Mobile({ accent }: { accent: string }) {
       </Phone>
       <Phone className="pv-float translate-y-4 rotate-3">
         <div className="relative h-full" style={{ background: `linear-gradient(160deg, ${accent}, #0a0a0a)` }}>
-          <span className="absolute top-8 right-3 h-14 w-10 rounded-lg border-2 border-white/60 bg-white/20" />
+          <span className="absolute top-8 right-3 h-14 w-10 rounded-lg border-2 border-snow/60 bg-snow/20" />
           <div className="absolute inset-x-0 top-1/3 flex flex-col items-center gap-2">
-            <span className="size-12 rounded-full bg-white/25 ring-4 ring-white/10" />
-            <span className="h-1.5 w-16 rounded-full bg-white/60" />
-            <span className="h-1 w-10 rounded-full bg-white/40" />
+            <span className="size-12 rounded-full bg-snow/25 ring-4 ring-snow/10" />
+            <span className="h-1.5 w-16 rounded-full bg-snow/60" />
+            <span className="h-1 w-10 rounded-full bg-snow/40" />
           </div>
           <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2.5">
-            <span className="size-7 rounded-full bg-white/25" />
+            <span className="size-7 rounded-full bg-snow/25" />
             <span className="size-7 rounded-full bg-[#ef4444]" />
-            <span className="size-7 rounded-full bg-white/25" />
+            <span className="size-7 rounded-full bg-snow/25" />
           </div>
         </div>
       </Phone>
@@ -222,7 +222,7 @@ function Brand({ accent }: { accent: string }) {
           </span>
         </div>
       </div>
-      <div className="pv-tile flex flex-col justify-end rounded-2xl p-3 text-white" style={{ background: accent, animationDelay: '80ms' }}>
+      <div className="pv-tile flex flex-col justify-end rounded-2xl p-3 text-snow" style={{ background: accent, animationDelay: '80ms' }}>
         <span className="font-serif text-[26px] leading-none md:text-[40px]">Aa</span>
         <span className="text-[8px] opacity-80 md:text-[9px]">Fraunces / Inter</span>
       </div>
@@ -235,7 +235,7 @@ function Brand({ accent }: { accent: string }) {
       <div className="pv-tile col-span-2 grid grid-cols-4 overflow-hidden rounded-2xl" style={{ animationDelay: '240ms' }}>
         {['#2b1d14', accent, '#f6ead8', '#7c8b6f'].map((c) => (
           <div key={c} className="flex items-end p-2" style={{ background: c }}>
-            <span className={`text-[8px] font-medium md:text-[9px] ${c === '#f6ead8' ? 'text-[#2b1d14]' : 'text-white/80'}`}>{c.toUpperCase()}</span>
+            <span className={`text-[8px] font-medium md:text-[9px] ${c === '#f6ead8' ? 'text-[#2b1d14]' : 'text-snow/80'}`}>{c.toUpperCase()}</span>
           </div>
         ))}
       </div>
@@ -258,7 +258,7 @@ function Commerce({ accent }: { accent: string }) {
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M6 7h12l-1 13H7L6 7zM9 7a3 3 0 0 1 6 0" />
             </svg>
-            <span className="absolute -top-1 -right-1.5 flex size-3 items-center justify-center rounded-full text-[7px] text-white" style={{ background: accent }}>
+            <span className="absolute -top-1 -right-1.5 flex size-3 items-center justify-center rounded-full text-[7px] text-snow" style={{ background: accent }}>
               2
             </span>
           </span>
@@ -284,7 +284,7 @@ function Commerce({ accent }: { accent: string }) {
             <Bar w="40%" className="h-1" />
           </div>
         </div>
-        <span className="block rounded-md py-1 text-center text-[8px] font-medium text-white md:text-[10px]" style={{ background: accent }}>
+        <span className="block rounded-md py-1 text-center text-[8px] font-medium text-snow md:text-[10px]" style={{ background: accent }}>
           Checkout
         </span>
       </div>

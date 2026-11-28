@@ -39,7 +39,7 @@ const socialLinks: { label: string; href: string; icon: ReactNode }[] = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink pt-16 text-white md:pt-20">
+    <footer className="bg-ink pt-16 text-snow md:pt-20">
       <div className="container-page">
         <div className="grid gap-10 md:grid-cols-3">
           <ul className="space-y-1 text-xl">
@@ -71,7 +71,7 @@ export default function Footer() {
                   rel="noreferrer"
                   aria-label={`${BRAND_NAME} on ${s.label}`}
                   title={s.label}
-                  className="flex size-9 items-center justify-center rounded-lg border border-neutral-700 text-neutral-200 transition-all hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-white"
+                  className="flex size-9 items-center justify-center rounded-lg border border-neutral-700 text-neutral-200 transition-all hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-snow"
                 >
                   {s.icon}
                 </a>
@@ -81,8 +81,8 @@ export default function Footer() {
 
           <div className="flex flex-col items-start gap-3 text-[14px] text-neutral-300 md:items-end md:text-right">
             <BrandMark className="w-12" />
-            <p className="max-w-[220px] text-white">Got an idea you keep coming back to? We’d love to hear it.</p>
-            <a href={mailto('Booking a free 20-minute call')} className="group inline-flex items-center gap-1.5 text-brand-300 transition-colors hover:text-white">
+            <p className="max-w-[220px] text-snow">Got an idea you keep coming back to? We’d love to hear it.</p>
+            <a href={mailto('Booking a free 20-minute call')} className="group inline-flex items-center gap-1.5 text-brand-300 transition-colors hover:text-snow">
               Book a free call
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
             </a>

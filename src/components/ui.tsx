@@ -52,7 +52,7 @@ export function Button({ variant = 'dark', icon, to, className = '', children, .
     'inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[15px] font-medium transition-all duration-200 active:scale-[0.98]'
   const styles =
     variant === 'dark'
-      ? 'bg-ink text-white hover:bg-brand hover:shadow-[0_8px_24px_-8px_rgb(150_56_245/0.6)]'
+      ? 'bg-ink text-snow hover:bg-brand dark:bg-brand dark:hover:bg-brand-600 hover:shadow-[0_8px_24px_-8px_rgb(150_56_245/0.6)]'
       : 'bg-white text-ink border border-neutral-300 hover:border-brand hover:text-brand'
   const content = (
     <>

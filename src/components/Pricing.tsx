@@ -33,7 +33,7 @@ export function PlanCard({ plan, detailed = false }: { plan: Plan; detailed?: bo
     >
       <span
         className={`absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-[13px] whitespace-nowrap ${
-          plan.highlighted ? 'bg-brand text-white' : 'bg-neutral-200 text-neutral-700'
+          plan.highlighted ? 'bg-brand text-snow' : 'bg-neutral-200 text-neutral-700'
         }`}
       >
         {plan.tag}
@@ -59,8 +59,8 @@ export function PlanCard({ plan, detailed = false }: { plan: Plan; detailed?: bo
       </a>
       <a
         href={mailto(`${plan.name} — ${plan.secondary}`)}
-        className={`mt-2 rounded-lg py-3.5 text-center text-[15px] text-white transition-colors ${
-          plan.highlighted ? 'bg-brand hover:bg-brand-600' : 'bg-neutral-800 hover:bg-ink'
+        className={`mt-2 rounded-lg py-3.5 text-center text-[15px] text-snow transition-colors ${
+          plan.highlighted ? 'bg-brand hover:bg-brand-600' : 'on-dark bg-neutral-800 hover:bg-ink'
         }`}
       >
         {plan.secondary}
@@ -98,7 +98,7 @@ export function PlanTabs({ value, onChange }: { value: PlanModel; onChange: (m: 
           aria-selected={value === key}
           onClick={() => onChange(key)}
           className={`relative z-10 rounded-lg px-5 py-2.5 text-[14px] transition-colors duration-300 ${
-            value === key ? 'text-white' : 'text-ink hover:text-brand'
+            value === key ? 'text-snow' : 'text-ink hover:text-brand'
           }`}
         >
           {label}

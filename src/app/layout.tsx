@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
+import { themeInitScript } from '@/components/ThemeToggle'
 import { CONTACT_EMAIL, socials } from '@/data/content'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site'
 import './globals.css'
@@ -44,6 +45,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#9638f5',
+  colorScheme: 'light dark',
 }
 
 /** Organization structured data for search engines. */
@@ -60,7 +62,16 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Applies the saved (or system) theme before first paint, so there is no white flash. */}
+        <script
+          // "text/plain" on the client stops React warning about rendering a script; it already ran from the HTML.
+          type={typeof window === 'undefined' ? 'text/javascript' : 'text/plain'}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
+      </head>
       <body>
         <script
           type="application/ld+json"

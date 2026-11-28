@@ -81,7 +81,7 @@ function CalendarMock() {
           <span
             key={n}
             className={`relative mx-auto flex size-5 items-center justify-center rounded-full transition-colors duration-300 ${
-              i === picked ? 'text-white' : ''
+              i === picked ? 'text-snow' : ''
             }`}
           >
             {n}
@@ -93,7 +93,7 @@ function CalendarMock() {
           booked ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-40'
         }`}
       >
-        <span className="flex size-6 items-center justify-center rounded-full bg-brand text-white">⚡</span>
+        <span className="flex size-6 items-center justify-center rounded-full bg-brand text-snow">⚡</span>
         <div className="flex-1">
           <p className="font-medium">Discovery call</p>
           <p className="text-neutral-400">Wed 12 · 11:00 AM · Meet</p>
@@ -146,7 +146,7 @@ function PlanMock() {
         })}
       </div>
       <div
-        className={`mt-2 rounded-md py-1.5 text-center font-medium text-white transition-all duration-300 ${
+        className={`mt-2 rounded-md py-1.5 text-center font-medium text-snow transition-all duration-300 ${
           confirming ? 'scale-[0.97] bg-brand-600' : 'bg-brand'
         }`}
       >
@@ -173,16 +173,16 @@ function TaskMock() {
       <div className="mt-3 space-y-2">
         <div className="flex items-center gap-2">
           <span className="w-7 text-neutral-500 tabular-nums">{web}%</span>
-          <span className="rounded bg-brand px-1.5 py-0.5 text-white">Website UI</span>
+          <span className="rounded bg-brand px-1.5 py-0.5 text-snow">Website UI</span>
           <span className="h-1 flex-1 overflow-hidden rounded bg-neutral-200">
             <span className="block h-1 rounded bg-brand transition-[width] duration-700 ease-out" style={{ width: `${web}%` }} />
           </span>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-7 text-neutral-500 tabular-nums">{brandPct}%</span>
-          <span className="rounded bg-brand-300 px-1.5 py-0.5 text-white">Branding</span>
+          <span className="rounded bg-brand-300 px-1.5 py-0.5 text-snow">Branding</span>
           <span className="h-1 flex-1 overflow-hidden rounded bg-neutral-200">
-            <span className="block h-1 rounded bg-ink transition-[width] duration-700 ease-out" style={{ width: `${Math.max(brandPct, 5)}%` }} />
+            <span className="block h-1 rounded bg-current text-ink transition-[width] duration-700 ease-out" style={{ width: `${Math.max(brandPct, 5)}%` }} />
           </span>
         </div>
         <ul className="space-y-1.5 pt-0.5">
@@ -193,7 +193,7 @@ function TaskMock() {
               <li key={t} className="flex items-center gap-2 pl-1">
                 <span
                   className={`flex size-3.5 items-center justify-center rounded-full border text-[8px] transition-all duration-300 ${
-                    isDone ? 'border-[#16a34a] bg-[#16a34a] text-white' : isActive ? 'border-brand' : 'border-neutral-300'
+                    isDone ? 'border-[#16a34a] bg-[#16a34a] text-snow' : isActive ? 'border-brand' : 'border-neutral-300'
                   }`}
                 >
                   {isDone ? '✓' : ''}
@@ -213,7 +213,7 @@ function TaskMock() {
 
 export default function HowItWorks() {
   return (
-    <section className="bg-[#fafafa] py-20 md:py-28">
+    <section className="bg-neutral-50 py-20 md:py-28">
       <div className="container-page">
         <Eyebrow className="mb-5">Working together</Eyebrow>
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">

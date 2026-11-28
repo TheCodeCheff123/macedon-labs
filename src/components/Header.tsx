@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { brand, BRAND_NAME, mailto, navLinks } from '../data/content'
+import ThemeToggle from './ThemeToggle'
 import { ArrowRight, Button, SectionLink } from './ui'
 
 function NavItem({ label, to, onClick, mobile }: { label: string; to: string; onClick?: () => void; mobile?: boolean }) {
@@ -46,7 +47,7 @@ export default function Header() {
     <header className="sticky top-0 z-50">
       <Link
         href="/pricing"
-        className="group flex items-center justify-center gap-2 bg-brand px-4 py-2 text-[13px] font-medium text-white"
+        className="group flex items-center justify-center gap-2 bg-brand px-4 py-2 text-[13px] font-medium text-snow"
       >
         <span>
           <span className="hidden sm:inline">Not sure yet? </span>See what one month with us looks like
@@ -56,7 +57,8 @@ export default function Header() {
       <nav className="border-b border-neutral-100 bg-white/90 backdrop-blur">
         <div className="container-page flex h-[70px] items-center justify-between">
           <Link href="/" aria-label={`${BRAND_NAME} home`} onClick={close}>
-            <img src={brand.logo} alt={BRAND_NAME} className="h-[30px] w-auto md:h-9" />
+            <img src={brand.logo} alt={BRAND_NAME} className="h-[30px] w-auto md:h-9 dark:hidden" />
+            <img src={brand.logoOnDark} alt={BRAND_NAME} className="hidden h-[30px] w-auto md:h-9 dark:block" />
           </Link>
 
           <ul className="hidden items-center gap-6 lg:flex xl:gap-7">
@@ -67,22 +69,26 @@ export default function Header() {
             ))}
           </ul>
 
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <ThemeToggle />
             <Button href={mailto('Hello MacedonLabs')} className="px-4 py-2.5 text-[14px]">
               Say hello
             </Button>
           </div>
 
-          <button
-            className="flex size-10 flex-col items-center justify-center gap-1.5 lg:hidden"
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span className={`h-0.5 w-6 bg-ink transition ${open ? 'translate-y-2 rotate-45' : ''}`} />
-            <span className={`h-0.5 w-6 bg-ink transition ${open ? 'opacity-0' : ''}`} />
-            <span className={`h-0.5 w-6 bg-ink transition ${open ? '-translate-y-2 -rotate-45' : ''}`} />
-          </button>
+          <div className="flex items-center gap-1 lg:hidden">
+            <ThemeToggle className="border-transparent" />
+            <button
+              className="flex size-10 flex-col items-center justify-center gap-1.5"
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <span className={`h-0.5 w-6 bg-current text-ink transition ${open ? 'translate-y-2 rotate-45' : ''}`} />
+              <span className={`h-0.5 w-6 bg-current text-ink transition ${open ? 'opacity-0' : ''}`} />
+              <span className={`h-0.5 w-6 bg-current text-ink transition ${open ? '-translate-y-2 -rotate-45' : ''}`} />
+            </button>
+          </div>
         </div>
 
         {open && (
