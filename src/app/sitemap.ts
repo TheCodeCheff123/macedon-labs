@@ -4,6 +4,9 @@ import { products } from '@/data/products'
 import { securityArticles } from '@/data/security'
 import { SITE_URL } from '@/lib/site'
 
+// Required for the static export (output: 'export').
+export const dynamic = 'force-static'
+
 // Fixed dates (not "now"), so the sitemap is fully static.
 const SITE_UPDATED = '2026-11-27'
 
