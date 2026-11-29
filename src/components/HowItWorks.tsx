@@ -233,7 +233,7 @@ export default function HowItWorks() {
           <StepCard title="Pick what fits" body="Choose the plan that suits where you are today. You can change it as you grow.">
             <PlanMock />
           </StepCard>
-          <StepCard title="We build it together" body="Share requests whenever they come up. We design, you react, we refine — quickly and in the open.">
+          <StepCard title="We build it together" body="Share requests whenever they come up. We design, build and ship in short sprints — you see progress every week, in the open.">
             <TaskMock />
           </StepCard>
         </div>

@@ -161,7 +161,7 @@ export default function Shipped() {
             </h2>
           </div>
           <p className="max-w-[380px] text-[15px] leading-relaxed text-neutral-600">
-            We don’t just design for others — we build our own products too, each one starting with a real problem.
+            We don’t just build for clients — we design, engineer and ship our own products too, each one starting with a real problem.
           </p>
         </Reveal>
 

@@ -73,12 +73,12 @@ export const navLinks = [
 ]
 
 export const whyPoints = [
-  'One team for UX, product, brand and web — so you never have to re-explain your vision to someone new.',
+  'One team for design and engineering — from the first sketch to code running in production, so you never have to re-explain your vision to someone new.',
   'We fit into the way you already work. No rebuilding your team, no tearing up your design system.',
   'We’ve worked with two-person startups and global enterprises, so we know which rules to keep and which to bend.',
 ]
 
-export type ServiceIcon = 'uiux' | 'branding' | 'product' | 'mobile' | 'web'
+export type ServiceIcon = 'uiux' | 'branding' | 'product' | 'engineering' | 'mobile' | 'web'
 export const services: { icon: ServiceIcon; title: string; body: string; note: string }[] = [
   {
     icon: 'uiux',
@@ -99,15 +99,21 @@ export const services: { icon: ServiceIcon; title: string; body: string; note: s
     note: 'We treat your product like it’s ours. For a while, it kind of is.',
   },
   {
+    icon: 'engineering',
+    title: 'Software Engineering',
+    body: 'Full products, built end to end — frontend, backend, APIs, databases, payments and cloud infrastructure — from MVP to scale.',
+    note: 'We ship our own products too, so we build yours like we’d have to run it.',
+  },
+  {
     icon: 'mobile',
     title: 'Mobile Apps',
-    body: 'iOS and Android apps that feel natural in the hand, with journeys that simply make sense.',
-    note: 'Designed for the hundredth open, not just the first.',
+    body: 'iOS and Android apps, designed and built — natural in the hand, reliable under the hood, and shipped to the App Store and Google Play.',
+    note: 'Built for the hundredth open, not just the first.',
   },
   {
     icon: 'web',
     title: 'Web Development',
-    body: 'We turn designs into fast, accessible websites and web apps — so what goes live is exactly what you signed off.',
+    body: 'Fast, accessible websites and web apps — so what goes live is exactly what you signed off.',
     note: 'Modern frameworks, clean code, and a proper handover so your team can own it.',
   },
 ]
@@ -493,12 +499,12 @@ export const faqs = [
     a: 'It means we keep going until it feels right. Add as many requests to your queue as you like, put them in the order that matters to you, and we’ll work through them one at a time. When you’re happy with something, we move on to the next. No counting rounds, and no awkward “that’ll cost extra” emails.',
   },
   {
-    q: 'How fast will I receive my designs?',
-    a: 'Most requests land in 2–4 business days, depending on how big they are. Larger pieces take longer — but you’ll always know where things stand, because we’ll tell you before you have to ask.',
+    q: 'How fast will I see progress?',
+    a: 'Most design requests land in 2–4 business days, depending on how big they are. Builds run in weekly sprints, with a live preview link so you can try each feature as it lands. Larger pieces take longer — but you’ll always know where things stand, because we’ll tell you before you have to ask.',
   },
   {
-    q: 'Who are the designers?',
-    a: 'Our own in-house team — no outsourcing, no freelancer roulette. We match you with people who’ve worked on projects like yours, and a Creative Director looks over everything before it reaches you.',
+    q: 'Who will I be working with?',
+    a: 'Our own in-house designers and software engineers — no outsourcing, no freelancer roulette. We match you with people who’ve worked on projects like yours, and a lead reviews every design and every release before it reaches you.',
   },
   {
     q: 'How does onboarding work?',

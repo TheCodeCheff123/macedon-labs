@@ -28,6 +28,13 @@ function Icon({ name, color }: { name: ServiceIcon; color: string }) {
         <circle cx="11" cy="11" r="2" {...common} />
       </>
     ),
+    engineering: (
+      <>
+        <rect x="3" y="3" width="18" height="6" rx="1.5" {...common} />
+        <rect x="3" y="15" width="18" height="6" rx="1.5" {...common} />
+        <path d="M7 6h.01M7 18h.01M12 9v6" {...common} />
+      </>
+    ),
     mobile: (
       <>
         <rect x="6" y="2" width="12" height="20" rx="2" {...common} />
@@ -82,7 +89,7 @@ export default function Services() {
             <br />
             good at
           </h2>
-          <ul className="space-y-4 md:space-y-5">
+          <ul className="space-y-3 md:space-y-5">
             {services.map((s, i) => {
               const isActive = i === active
               return (
@@ -104,7 +111,7 @@ export default function Services() {
                       <Icon name={s.icon} color={isActive ? '#9638f5' : '#a3a3a3'} />
                     </span>
                     <span
-                      className={`text-[28px] leading-tight font-medium tracking-tight transition-colors duration-300 md:text-[44px] ${
+                      className={`text-[24px] leading-tight font-medium tracking-tight transition-colors duration-300 sm:text-[28px] md:text-[44px] ${
                         isActive ? 'text-ink' : 'text-neutral-400'
                       }`}
                     >
@@ -118,7 +125,7 @@ export default function Services() {
                   >
                     <div className="overflow-hidden pl-[60px] md:pl-20">
                       <p className="mt-3 max-w-[420px] text-[15px] leading-snug text-neutral-600 md:text-[17px]">{s.body}</p>
-                      <p className="mt-4 max-w-[420px] text-[15px] leading-snug md:text-[17px]">{s.note}</p>
+                      <p className="mt-4 max-w-[420px] text-[15px] leading-snug max-sm:hidden md:text-[17px]">{s.note}</p>
                     </div>
                   </div>
                 </li>

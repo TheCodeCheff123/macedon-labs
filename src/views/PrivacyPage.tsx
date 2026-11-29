@@ -18,7 +18,7 @@ const blocks: Block[] = [
   { t: 'h2', text: 'Who we are' },
   {
     t: 'p',
-    text: `${BRAND_NAME} is a design and product studio. When this policy says “we”, “us” or “our”, it means ${BRAND_NAME}. We’re responsible for the personal information described here. You can reach us any time at **${CONTACT_EMAIL}**.`,
+    text: `${BRAND_NAME} is a product design and software engineering company. When this policy says “we”, “us” or “our”, it means ${BRAND_NAME}. We’re responsible for the personal information described here. You can reach us any time at **${CONTACT_EMAIL}**.`,
   },
 
   { t: 'h2', text: 'What we collect' },
@@ -123,7 +123,7 @@ const blocks: Block[] = [
   { t: 'h2', text: 'Our products' },
   {
     t: 'p',
-    text: 'This policy covers this website and our studio services. Products we build — such as Chop or HoverAI — may have their own privacy policies, which apply when you use them.',
+    text: 'This policy covers this website and the services we provide to clients. Products we build — such as Chop or HoverAI — may have their own privacy policies, which apply when you use them.',
   },
 
   { t: 'h2', text: 'Changes to this policy' },

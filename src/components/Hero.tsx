@@ -21,15 +21,15 @@ export default function Hero() {
         <h1 className="heading-xl">
           <span className="block">Long-Term</span>
           <span className="flex items-center justify-center gap-[0.25em]">
-            Design
+            Product
             <BrandMark className="w-[0.9em]" />
             Partner
           </span>
         </h1>
 
         <p className="mt-7 max-w-[520px] text-[15px] leading-relaxed text-neutral-600 md:text-base">
-          We’re a small design team that gets properly invested in what you’re building. Bring us your idea — even if
-          it’s still rough — and we’ll shape it, design it and launch it with you.
+          We’re a small team of designers and software engineers who get properly invested in what you’re building. Bring us
+          your idea — even if it’s still rough — and we’ll design it, build it and ship it with you.
         </p>
 
         <div className="mt-7 flex flex-wrap justify-center gap-3">

@@ -34,13 +34,13 @@ type Arrow = {
 
 // Positions measured from the original site at 1024px wide.
 const cards: Card[] = [
-  { src: assets.heroCards[0], x: 56, y: 88, w: 191, alt: 'Plan: select a design plan' },
+  { src: assets.heroCards[0], x: 56, y: 88, w: 191, alt: 'Plan: select a plan' },
   { src: assets.heroCards[1], x: 402, y: 28, w: 220, alt: 'Fit check: start with discovery call' },
   { src: assets.heroCards[2], x: 760, y: 72, w: 172, alt: 'Finalise: scope and pricing' },
-  { src: assets.heroCards[3], x: 727, y: 157, w: 95, alt: 'Review with your designer' },
+  { src: assets.heroCards[3], x: 727, y: 157, w: 95, alt: 'Review with your team' },
   { src: assets.heroCards[4], x: 491, y: 151, w: 191, alt: 'Onboarding: setup and kickoff call' },
-  { src: assets.heroCards[5], x: 319, y: 148, w: 151, alt: 'Your design team' },
-  { src: assets.heroCards[6], x: 168, y: 168, w: 114, alt: 'Design begins' },
+  { src: assets.heroCards[5], x: 319, y: 148, w: 151, alt: 'Your product team' },
+  { src: assets.heroCards[6], x: 168, y: 168, w: 114, alt: 'Work begins' },
 ]
 
 const arrows: Arrow[] = [

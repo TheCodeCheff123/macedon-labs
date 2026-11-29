@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: ['design agency', 'UI/UX design', 'product design', 'branding', 'web development', 'startup design partner', 'cybersecurity for startups'],
+  keywords: ['software development', 'product engineering', 'MVP development', 'web app development', 'mobile app development', 'UI/UX design', 'product design', 'branding', 'startup product partner', 'cybersecurity for startups'],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
