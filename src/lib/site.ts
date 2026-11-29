@@ -1,8 +1,9 @@
 /**
  * Public URL of the site — used for canonical links, Open Graph, the sitemap and robots.txt.
- * Set NEXT_PUBLIC_SITE_URL in your hosting environment (e.g. https://macedonlabs.com).
+ * Defaults to the Cloudflare Pages address. When a custom domain is connected, set
+ * NEXT_PUBLIC_SITE_URL in Cloudflare (e.g. https://macedonlabs.com) and redeploy.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://macedonlabs.com').replace(/\/$/, '')
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://macedonlabs.pages.dev').replace(/\/$/, '')
 
 export const SITE_NAME = 'MacedonLabs'
 export const SITE_TAGLINE = 'Product design & engineering partner for founders'

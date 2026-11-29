@@ -7,19 +7,32 @@ Marketing site for MacedonLabs — home, pricing, our work, blog, Breach to Patc
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # production build (prerenders every page)
-npm start          # serve the production build
+npm run build      # static export: plain HTML in out/
+npx serve out      # preview the exported site locally
 ```
 
-## Before you launch
+## Deploying (Cloudflare Pages)
 
-Set your real domain so canonical links, social previews, the sitemap and robots.txt point to it:
+The site is a static export, so Cloudflare Pages serves the `out/` folder as-is. Project settings:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Node version | from `.node-version` (22) |
+
+Push to `main` and Cloudflare builds and deploys the newest commit. Don't use **Retry deployment** on an old failed
+deployment: it rebuilds that old commit, not the latest code.
+
+## Site URL
+
+Canonical links, social previews, the sitemap and robots.txt default to `https://macedonlabs.pages.dev`. When a custom
+domain is connected, set it in Cloudflare (Settings → Variables and Secrets) and redeploy:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
 ```
-
-Add it in your host's environment settings (e.g. Vercel → Project → Settings → Environment Variables). Without it, the site assumes `https://macedonlabs.com`.
 
 ## Where things live
 
