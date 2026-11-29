@@ -1,11 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { assets, fixedPlans, mailto, retainerPlans, type FeatureGroup, type Plan } from '../data/content'
+import { assets, brandPlans, fixedPlans, mailto, retainerPlans, type FeatureGroup, type Plan } from '../data/content'
 import { Button, Check, Eyebrow, Reveal } from './ui'
 
-export type PlanModel = 'retainer' | 'fixed'
-export const plansFor = (m: PlanModel) => (m === 'retainer' ? retainerPlans : fixedPlans)
+export type PlanModel = 'retainer' | 'fixed' | 'brand'
+export const plansFor = (m: PlanModel) => ({ retainer: retainerPlans, fixed: fixedPlans, brand: brandPlans })[m]
 
 function FeatureList({ group, highlighted }: { group: FeatureGroup; highlighted?: boolean }) {
   return (
@@ -45,6 +45,11 @@ export function PlanCard({ plan, detailed = false }: { plan: Plan; detailed?: bo
         <span className="text-[26px] italic">{plan.price}</span>
         <span className="text-sm">{plan.period}</span>
       </p>
+      {plan.local && (
+        <p className="mt-1 text-[13px] text-neutral-500">
+          ≈ <span className="font-medium text-ink">{plan.local}</span> {plan.period}
+        </p>
+      )}
       <p
         className={`mt-2 self-start rounded px-2 py-1 text-[11px] ${plan.highlighted ? 'bg-brand-50 text-brand-700' : 'bg-neutral-100'}`}
       >
@@ -83,13 +88,15 @@ export function PlanTabs({ value, onChange }: { value: PlanModel; onChange: (m: 
   const tabs: [PlanModel, string][] = [
     ['retainer', 'Monthly Retainer'],
     ['fixed', 'Fixed Project'],
+    ['brand', 'Brand & Content'],
   ]
+  const index = tabs.findIndex(([key]) => key === value)
   return (
-    <div className="relative inline-grid grid-cols-2 rounded-xl border border-neutral-200 bg-white p-1.5" role="tablist">
+    <div className="relative inline-grid grid-cols-3 rounded-xl border border-neutral-200 bg-white p-1.5" role="tablist">
       <span
         aria-hidden
-        className="absolute inset-y-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-lg bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        style={{ transform: value === 'fixed' ? 'translateX(100%)' : 'none' }}
+        className="absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/3)] rounded-lg bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style={{ transform: `translateX(${index * 100}%)` }}
       />
       {tabs.map(([key, label]) => (
         <button
@@ -97,7 +104,7 @@ export function PlanTabs({ value, onChange }: { value: PlanModel; onChange: (m: 
           role="tab"
           aria-selected={value === key}
           onClick={() => onChange(key)}
-          className={`relative z-10 rounded-lg px-5 py-2.5 text-[14px] transition-colors duration-300 ${
+          className={`relative z-10 rounded-lg px-2.5 py-2.5 text-[12.5px] leading-tight transition-colors duration-300 sm:px-5 sm:text-[14px] ${
             value === key ? 'text-snow' : 'text-ink hover:text-brand'
           }`}
         >

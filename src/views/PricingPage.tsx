@@ -7,7 +7,7 @@ import Faq from '../components/Faq'
 import { PlanGrid, PlanTabs, plansFor, type PlanModel } from '../components/Pricing'
 import Testimonials from '../components/Testimonials'
 import { AnimatedWords, BrandMark, Reveal } from '../components/ui'
-import { fixedCompare, retainerCompare } from '../data/content'
+import { brandCompare, fixedCompare, retainerCompare } from '../data/content'
 
 export default function PricingPage() {
   const [model, setModel] = useState<PlanModel>('retainer')
@@ -48,7 +48,7 @@ export default function PricingPage() {
       <section className="pb-20 md:pb-28">
         <Reveal className="container-page">
           <div key={model} className="tab-swap">
-            <CompareTable plans={plansFor(model)} data={model === 'retainer' ? retainerCompare : fixedCompare} />
+            <CompareTable plans={plansFor(model)} data={{ retainer: retainerCompare, fixed: fixedCompare, brand: brandCompare }[model]} />
           </div>
         </Reveal>
       </section>

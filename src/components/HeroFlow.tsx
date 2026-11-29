@@ -118,11 +118,9 @@ function FlowArrow({ a, index, play }: { a: Arrow; index: number; play: boolean 
       <path
         d={a.line}
         pathLength={1}
-        stroke="#0A0A0A"
-        strokeOpacity={0.28}
         strokeWidth={2}
         strokeLinecap="round"
-        className={play ? `flow-draw flow-draw-${dir}` : 'flow-hidden'}
+        className={`flow-line ${play ? `flow-draw flow-draw-${dir}` : 'flow-hidden'}`}
         style={{ animationDelay: `${delay}s` }}
       />
       {/* travelling brand pulse, loops after the reveal */}
@@ -130,21 +128,18 @@ function FlowArrow({ a, index, play }: { a: Arrow; index: number; play: boolean 
         <path
           d={a.line}
           pathLength={1}
-          stroke={BRAND}
           strokeWidth={3}
           strokeLinecap="round"
-          className={`flow-pulse flow-pulse-${dir}`}
+          className={`flow-pulse-line flow-pulse flow-pulse-${dir}`}
           style={{ animationDelay: `${pulseDelay}s`, '--pulse-cycle': `${PULSE_CYCLE}s` } as CSSProperties}
         />
       )}
       <path
         d={a.head}
-        stroke="#0A0A0A"
-        strokeOpacity={0.4}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={play ? 'flow-fade' : 'opacity-0'}
+        className={`flow-head ${play ? 'flow-fade' : 'opacity-0'}`}
         style={{ animationDelay: `${delay + STEP * 0.8}s` }}
       />
       {a.dot && (
@@ -206,25 +201,22 @@ function MobileFlow() {
               <path
                 d="M6 1 L6 32"
                 pathLength={1}
-                stroke="#0A0A0A"
-                strokeOpacity={0.28}
                 strokeWidth={2}
                 strokeLinecap="round"
-                className={inView ? 'flow-draw flow-draw-forward' : 'flow-hidden'}
+                className={`flow-line ${inView ? 'flow-draw flow-draw-forward' : 'flow-hidden'}`}
                 style={{ animationDelay: `${(i * 2 - 1) * 0.35}s` }}
               />
               {inView && (
                 <path
                   d="M6 1 L6 32"
                   pathLength={1}
-                  stroke={BRAND}
                   strokeWidth={3}
                   strokeLinecap="round"
-                  className="flow-pulse flow-pulse-forward [stroke-dasharray:0.35_1.5]"
+                  className="flow-pulse-line flow-pulse flow-pulse-forward [stroke-dasharray:0.35_1.5]"
                   style={{ animationDelay: `${steps.length * 0.7 + i * 0.6}s`, '--pulse-cycle': '3s' } as CSSProperties}
                 />
               )}
-              <path d="M1.5 27.5 L6 32 L10.5 27.5" stroke="#0A0A0A" strokeOpacity={0.4} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" className={inView ? 'flow-fade' : 'opacity-0'} style={{ animationDelay: `${(i * 2 - 1) * 0.35 + 0.3}s` }} />
+              <path d="M1.5 27.5 L6 32 L10.5 27.5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" className={`flow-head ${inView ? 'flow-fade' : 'opacity-0'}`} style={{ animationDelay: `${(i * 2 - 1) * 0.35 + 0.3}s` }} />
             </svg>
           )}
           <img

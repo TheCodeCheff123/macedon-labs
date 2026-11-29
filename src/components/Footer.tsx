@@ -48,7 +48,7 @@ export default function Footer() {
             <li><Link href="/work" className="transition-colors hover:text-brand-300">Our Work</Link></li>
             <li><Link href="/blog" className="transition-colors hover:text-brand-300">Blog</Link></li>
             <li><Link href="/breach-to-patch" className="transition-colors hover:text-brand-300">Breach to Patch</Link></li>
-            <li><a href={mailto('Referral')} className="text-neutral-500 transition-colors hover:text-brand-300">Referral</a></li>
+            <li><Link href="/referral" className="transition-colors hover:text-brand-300">Referral</Link></li>
           </ul>
 
           <div className="text-[14px] text-neutral-300 md:text-center">

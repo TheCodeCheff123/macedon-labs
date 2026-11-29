@@ -119,6 +119,8 @@ export type Plan = {
   name: string
   price: string
   period: string
+  /** Optional local-currency price shown beside the dollar price, e.g. "₦150,000". */
+  local?: string
   offer: string
   primary: string
   secondary: string
@@ -255,6 +257,75 @@ export const fixedPlans: Plan[] = [
       { title: 'Website', items: ['Landing Pages', 'Marketing Website', 'UX Strategy', 'Design & Development'] },
       { title: 'Product Design', items: ['SaaS Dashboard', 'Mobile App Design', 'Web Application Design', 'Design System', 'Developer Handoff'] },
       { title: 'Development', items: ['Webflow / Framer', 'React / Next.js', 'CMS Integration', 'Performance Optimization', 'eCommerce'] },
+    ],
+  },
+]
+
+/**
+ * Brand & Content plans, priced for Nigerian founders and small businesses.
+ * Naira is the real price; dollars are approximate at ₦1,500 ≈ $1 — update both if the rate moves.
+ */
+export const brandPlans: Plan[] = [
+  {
+    tag: 'Brand Kit',
+    name: 'Brand Starter',
+    price: '100',
+    period: '/ one-time',
+    local: '₦150,000',
+    offer: 'Paid once — every file is yours to keep',
+    primary: 'Start with this plan',
+    secondary: 'Get my brand kit',
+    description: 'A clean, simple identity so your business looks the part from day one.',
+    summary: {
+      title: 'Includes',
+      items: ['Logo — 2 concepts', 'Colour palette & fonts', 'Mini brand guide (PDF)', 'Social media profile kit', '2 revisions', '7–10 days delivery'],
+    },
+    groups: [
+      { title: 'Brand Identity', items: ['Logo — 2 concepts', 'Colour palette', 'Font pairing'] },
+      { title: 'You get', items: ['Mini brand guide (PDF)', 'Profile & cover images for socials', 'All files — PNG, SVG & PDF'] },
+      { title: 'Timeline', items: ['2 revisions', '7–10 days delivery'] },
+      { title: 'Perfect For', items: ['New businesses', 'Side hustles going pro', 'Rebrands on a budget'] },
+    ],
+  },
+  {
+    tag: 'Most Popular',
+    name: 'Content Monthly',
+    price: '67',
+    period: '/ Month',
+    local: '₦100,000',
+    offer: '+1 free advert post every month',
+    primary: 'Talk it through with us',
+    secondary: 'Start my monthly posts',
+    description: 'Fresh, on-brand posts every month, so your page never goes quiet.',
+    summary: {
+      title: 'Every month',
+      items: ['8 flyers or campaign posts', '1 free advert post', 'Sized for Instagram, X, LinkedIn & WhatsApp', '2 revisions per design', '48-hour turnaround'],
+    },
+    groups: [
+      { title: 'Every month', items: ['8 flyers or campaign posts', '1 free advert post', 'Sized for every platform'] },
+      { title: 'How it works', items: ['Send your briefs on WhatsApp or email', '2 revisions per design', '48-hour turnaround'] },
+      { title: 'Perfect For', items: ['Shops & small brands', 'Events & promos', 'Businesses that post weekly'] },
+    ],
+    highlighted: true,
+  },
+  {
+    tag: 'Best Value',
+    name: 'Brand + Launch',
+    price: '150',
+    period: '/ first month',
+    local: '₦225,000',
+    offer: 'Save ₦25,000 – Then ₦100,000/month',
+    primary: 'Talk it through with us',
+    secondary: 'Launch my brand',
+    description: 'Your brand kit plus your first month of posts — everything you need to show up properly.',
+    summary: {
+      title: 'Bundle',
+      items: ['Everything in Brand Starter', 'First month of Content Monthly', '8 launch posts + 1 free advert', 'Matching launch templates', 'Then ₦100,000/month — cancel anytime'],
+    },
+    groups: [
+      { title: 'Brand', items: ['Everything in Brand Starter'] },
+      { title: 'Launch content', items: ['8 launch posts or flyers', '1 free advert post', 'Matching post templates'] },
+      { title: 'After month one', items: ['Continues as Content Monthly', '₦100,000/month', 'Cancel anytime'] },
     ],
   },
 ]
@@ -446,3 +517,28 @@ export const faqs = [
     a: 'Yes. You can spend a week with us for $1,850 USD. It’s the easiest way to see how we work, how we communicate, and whether we’re the right people for your idea — before you commit to anything longer.',
   },
 ]
+
+export const brandCompare: CompareTableData = {
+  ctas: ['Start here', 'Start here', 'Let’s talk'],
+  groups: [
+    {
+      title: 'What you get',
+      rows: [
+        { label: 'Logo & brand kit', cells: [true, false, true] },
+        { label: 'Mini brand guide (PDF)', cells: [true, false, true] },
+        { label: 'Flyers / campaign posts', cells: [false, '8 every month', '8 in month one'] },
+        { label: 'Free advert post', cells: [false, '1 every month', '1 in month one'] },
+        { label: 'Social media profile kit', cells: [true, false, true] },
+      ],
+    },
+    {
+      title: 'Working together',
+      rows: [
+        { label: 'Price', cells: ['₦150,000 once (≈ $100)', '₦100,000 / month (≈ $67)', '₦225,000 first month (≈ $150)'] },
+        { label: 'Revisions', cells: ['2 rounds', '2 per design', '2 per design'] },
+        { label: 'Turnaround', cells: ['7–10 days', '48 hours per post', 'Brand in 7–10 days, then 48h per post'] },
+        { label: 'Best For', cells: ['New businesses', 'Brands that post weekly', 'Launching from scratch'] },
+      ],
+    },
+  ],
+}
