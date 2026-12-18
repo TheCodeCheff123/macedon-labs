@@ -18,7 +18,7 @@ export default function Hero() {
           Now booking new projects — say hello
         </p>
 
-        <h1 className="heading-xl">
+        <h1 className="heading-xl max-sm:text-[clamp(32px,11vw,44px)]">
           <span className="block">Long-Term</span>
           <span className="flex items-center justify-center gap-[0.25em]">
             Product

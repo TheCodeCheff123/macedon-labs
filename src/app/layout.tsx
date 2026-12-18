@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
+import Snowfall from '@/components/Snowfall'
 import { themeInitScript } from '@/components/ThemeToggle'
 import { CONTACT_EMAIL, socials } from '@/data/content'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site'
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main>{children}</main>
         <Footer />
+        <Snowfall />
       </body>
     </html>
   )
