@@ -24,18 +24,12 @@ export function SdgBadge({ goal, compact }: { goal: SdgNumber; compact?: boolean
   const g = SDG[goal]
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-md py-1 pr-2 pl-1 text-[11px] font-semibold"
-      // Light pastel of the official SDG colour (same in both themes), with the goal colour deepened for the text.
-      style={{
-        background: `color-mix(in srgb, ${g.color} 22%, #fff)`,
-        color: `color-mix(in srgb, ${g.color} 70%, #000)`,
-      }}
+      // Outline only, in the official SDG colour. The text is deepened on light and lifted on dark so it stays readable.
+      className="inline-flex items-center rounded-md border border-(--sdg) px-2 py-[3px] text-[11px] font-semibold text-[color-mix(in_srgb,var(--sdg)_88%,#000)] dark:text-[color-mix(in_srgb,var(--sdg)_55%,#fff)]"
+      style={{ '--sdg': g.color } as React.CSSProperties}
       title={`UN SDG ${goal}: ${g.name}`}
     >
-      <span className="flex h-4 min-w-4 items-center justify-center rounded px-1 text-[10px] font-bold text-snow" style={{ background: g.color }}>
-        {goal}
-      </span>
-      {compact ? `SDG ${goal}` : g.name}
+      {compact ? `SDG ${goal}` : `${goal} ${g.name}`}
     </span>
   )
 }
