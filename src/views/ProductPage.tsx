@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import Cta from '../components/Cta'
 import { BrowserShot, ExternalIcon, SdgBadge, StatusPill } from '../components/Shipped'
@@ -280,11 +280,11 @@ export default function ProductPage({ slug }: { slug: string }) {
               <div className={`mt-10 grid gap-4 ${p.sdgs.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
                 {p.sdgs.map((s, i) => (
                   <Reveal key={s.goal} delay={i * 120}>
-                    <div className="h-full overflow-hidden rounded-2xl text-snow" style={{ background: SDG[s.goal].color }}>
+                    <div className="h-full rounded-2xl border-[1.5px] border-(--sdg)" style={{ '--sdg': SDG[s.goal].color } as CSSProperties}>
                       <div className="p-7">
-                        <p className="text-[56px] leading-none font-bold">{s.goal}</p>
+                        <p className="text-[56px] leading-none font-bold text-(--sdg) dark:text-[color-mix(in_srgb,var(--sdg)_55%,#fff)]">{s.goal}</p>
                         <p className="mt-2 text-[18px] font-semibold">{SDG[s.goal].name}</p>
-                        <p className="mt-4 text-[15px] leading-relaxed text-snow/90">{s.how}</p>
+                        <p className="mt-4 text-[15px] leading-relaxed text-neutral-600">{s.how}</p>
                       </div>
                     </div>
                   </Reveal>
