@@ -1,22 +1,14 @@
 'use client'
 
-import { useRef, useState, type MouseEvent } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import Cta from '../components/Cta'
-import ProjectVisual from '../components/ProjectVisual'
 import { BrowserShot } from '../components/Shipped'
 import { AnimatedWords, ArrowRight, Eyebrow, Reveal } from '../components/ui'
-import { assets, DRIBBBLE_URL, mailto, projects, type Project, type ProjectVisualKind } from '../data/content'
+import { assets, DRIBBBLE_URL } from '../data/content'
 import { caseStudies, type CaseStudy } from '../data/caseStudies'
 
-const categoryOf: Record<ProjectVisualKind, string> = {
-  dashboard: 'Product',
-  mobile: 'Mobile',
-  website: 'Web',
-  brand: 'Branding',
-  commerce: 'eCommerce',
-}
-const filters = ['All', ...Object.values(categoryOf)]
+const filters = ['All', ...new Set(caseStudies.map((s) => s.category))]
 
 function DribbbleIcon({ className = '' }: { className?: string }) {
   return (
@@ -72,101 +64,10 @@ function DribbbleBanner() {
   )
 }
 
-/** Project card with a subtle 3D tilt that follows the pointer. */
-function ProjectCard({ project, featured, index }: { project: Project; featured?: boolean; index: number }) {
-  const visualRef = useRef<HTMLDivElement>(null)
-
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    const el = visualRef.current
-    if (!el) return
-    const r = el.getBoundingClientRect()
-    const x = (e.clientX - r.left) / r.width - 0.5
-    const y = (e.clientY - r.top) / r.height - 0.5
-    el.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`)
-    el.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`)
-  }
-  const onLeave = () => {
-    visualRef.current?.style.setProperty('--rx', '0deg')
-    visualRef.current?.style.setProperty('--ry', '0deg')
-  }
-
-  return (
-    <Reveal
-      as="article"
-      delay={featured ? 0 : (index % 2) * 120}
-      className={`group ${featured ? 'grid items-center gap-8 md:col-span-2 md:grid-cols-[1.35fr_1fr] md:gap-12' : 'flex flex-col gap-6'}`}
-    >
-      <div
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
-        className="relative overflow-hidden rounded-3xl [perspective:1200px]"
-        style={{ background: project.tint }}
-      >
-        {/* soft accent glow that brightens on hover */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-hover:opacity-100"
-          style={{ background: `radial-gradient(70% 60% at 70% 20%, ${project.accent}33, transparent 70%)` }}
-        />
-        <div
-          ref={visualRef}
-          className={`relative flex items-center justify-center transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] ${
-            featured ? 'aspect-[16/11] md:aspect-[16/10]' : 'aspect-[4/3]'
-          }`}
-        >
-          <div className="flex w-full items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
-            <ProjectVisual project={project} />
-          </div>
-        </div>
-        <span className="absolute top-4 left-4 rounded-full bg-white/80 px-3 py-1 text-[12px] font-medium backdrop-blur">
-          {categoryOf[project.visual]}
-        </span>
-      </div>
-
-      <div>
-        <div className="flex items-center gap-3 text-[13px] text-neutral-500">
-          <span className="flex items-center gap-2 font-medium text-ink">
-            <span className="size-2 rounded-full" style={{ background: project.accent }} />
-            {project.name}
-          </span>
-          <span className="h-3 w-px bg-neutral-300" />
-          {project.year}
-        </div>
-        <h3
-          className={`mt-3 font-semibold tracking-tight text-balance transition-colors group-hover:text-brand ${
-            featured ? 'text-[28px] leading-[1.1] md:text-[40px]' : 'text-[22px] leading-tight md:text-[26px]'
-          }`}
-        >
-          {project.title}
-        </h3>
-        <p className={`mt-3 leading-relaxed text-neutral-600 ${featured ? 'text-[16px] md:text-[17px]' : 'text-[15px]'}`}>
-          {project.description}
-        </p>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {project.tags.map((t) => (
-            <li key={t} className="rounded-full border border-neutral-200 px-3 py-1 text-[12px] text-neutral-700">
-              {t}
-            </li>
-          ))}
-        </ul>
-        <a
-          href={mailto(`A project like ${project.name}`)}
-          className="mt-6 inline-flex items-center gap-2 text-[14px] font-medium text-ink transition-colors hover:text-brand"
-        >
-          Have something similar in mind?
-          <span className="flex size-7 items-center justify-center rounded-full bg-neutral-100 transition-all duration-300 group-hover:bg-brand group-hover:text-snow">
-            <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:-rotate-45" />
-          </span>
-        </a>
-      </div>
-    </Reveal>
-  )
-}
-
-/** Full-width row for a real project, opening its case study. */
+/** Full-width row for a project, opening its case study. */
 function CaseStudyCard({ study: s }: { study: CaseStudy }) {
   return (
-    <Reveal as="article" className="group relative grid items-center gap-8 md:col-span-2 md:grid-cols-[1.35fr_1fr] md:gap-12">
+    <Reveal as="article" className="group relative grid items-center gap-8 md:grid-cols-[1.35fr_1fr] md:gap-12">
       <div className="relative overflow-hidden rounded-3xl px-5 pt-16 pb-5 sm:px-10 sm:pb-10" style={{ background: s.tint }}>
         <span
           aria-hidden
@@ -223,7 +124,6 @@ function CaseStudyCard({ study: s }: { study: CaseStudy }) {
 
 export default function WorkPage() {
   const [filter, setFilter] = useState('All')
-  const list = filter === 'All' ? projects : projects.filter((p) => categoryOf[p.visual] === filter)
   const studies = filter === 'All' ? caseStudies : caseStudies.filter((s) => s.category === filter)
 
   return (
@@ -283,13 +183,9 @@ export default function WorkPage() {
             </Reveal>
           </div>
 
-          <div key={filter} className="mt-10 grid gap-x-6 gap-y-16 md:mt-12 md:grid-cols-2 md:gap-y-20">
+          <div key={filter} className="mt-10 grid gap-y-16 md:mt-12 md:gap-y-20">
             {studies.map((s) => (
               <CaseStudyCard key={s.slug} study={s} />
-            ))}
-            {list.map((p, i) => (
-              // An odd count gets one full-width card, so the two-column grid never ends on a gap.
-              <ProjectCard key={p.slug} project={p} index={i} featured={i === 0 && list.length % 2 === 1} />
             ))}
           </div>
         </div>

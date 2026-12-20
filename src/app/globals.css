@@ -212,34 +212,6 @@ body { @apply bg-white text-ink font-sans antialiased; }
 .tab-swap { animation: tab-swap 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .tab-swap { animation: none; } }
 
-/* ---------- Project visuals (Our Work) ---------- */
-/* Animations only run once the card is revealed (.reveal-in on an ancestor). */
-@keyframes pv-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-@keyframes pv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes pv-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes pv-slide { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes pv-tile { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
-@keyframes pv-cart { from { opacity: 0; transform: translate(16px, 16px) scale(0.92); } to { opacity: 1; transform: none; } }
-
-.pv-draw { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-.pv-grow { transform-origin: bottom; transform: scaleY(0); }
-.pv-slide { transform-origin: left; transform: scaleX(0); }
-.pv-tile, .pv-cart { opacity: 0; }
-
-.reveal-in .pv-float { animation: pv-float 6s ease-in-out infinite; }
-.reveal-in .pv-draw { animation: pv-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards; }
-.reveal-in .pv-grow { animation: pv-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.reveal-in .pv-slide { animation: pv-slide 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.reveal-in .pv-tile { animation: pv-tile 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.reveal-in .pv-cart { animation: pv-cart 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards; }
-
-@media (prefers-reduced-motion: reduce) {
-  .pv-draw { stroke-dashoffset: 0; }
-  .pv-grow, .pv-slide { transform: none; }
-  .pv-tile, .pv-cart { opacity: 1; }
-  .reveal-in .pv-float, .reveal-in .pv-draw, .reveal-in .pv-grow, .reveal-in .pv-slide, .reveal-in .pv-tile, .reveal-in .pv-cart { animation: none; }
-}
-
 /* Dribbble banner background blobs */
 @keyframes blob-drift {
   0%, 100% { transform: translate(0, 0) scale(1); }
