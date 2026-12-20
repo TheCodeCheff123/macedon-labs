@@ -51,7 +51,7 @@ export function BrowserShot({ src, alt, dark, className = '' }: { src: string; a
         <span className="size-2 rounded-full bg-[#febc2e]" />
         <span className="size-2 rounded-full bg-[#28c840]" />
       </div>
-      <img src={src} alt={alt} loading="lazy" className="block w-full" />
+      <img src={src} alt={alt} width={2000} height={1250} loading="lazy" className="block h-auto w-full" />
     </div>
   )
 }

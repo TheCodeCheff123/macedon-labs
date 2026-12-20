@@ -1,10 +1,13 @@
 'use client'
 
 import { useRef, useState, type MouseEvent } from 'react'
+import Link from 'next/link'
 import Cta from '../components/Cta'
 import ProjectVisual from '../components/ProjectVisual'
+import { BrowserShot } from '../components/Shipped'
 import { AnimatedWords, ArrowRight, Eyebrow, Reveal } from '../components/ui'
 import { assets, DRIBBBLE_URL, mailto, projects, type Project, type ProjectVisualKind } from '../data/content'
+import { caseStudies, type CaseStudy } from '../data/caseStudies'
 
 const categoryOf: Record<ProjectVisualKind, string> = {
   dashboard: 'Product',
@@ -160,9 +163,68 @@ function ProjectCard({ project, featured, index }: { project: Project; featured?
   )
 }
 
+/** Full-width row for a real project, opening its case study. */
+function CaseStudyCard({ study: s }: { study: CaseStudy }) {
+  return (
+    <Reveal as="article" className="group relative grid items-center gap-8 md:col-span-2 md:grid-cols-[1.35fr_1fr] md:gap-12">
+      <div className="relative overflow-hidden rounded-3xl px-5 pt-16 pb-5 sm:px-10 sm:pb-10" style={{ background: s.tint }}>
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-hover:opacity-100"
+          style={{ background: `radial-gradient(70% 60% at 70% 20%, ${s.accent}33, transparent 70%)` }}
+        />
+        <div className="relative transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]">
+          <BrowserShot src={s.cover.src} alt={s.cover.alt} dark={s.dark} />
+        </div>
+        <span className="absolute top-4 left-4 rounded-full bg-white/80 px-3 py-1 text-[12px] font-medium backdrop-blur">{s.category}</span>
+      </div>
+
+      <div>
+        <div className="flex items-center gap-3 text-[13px] text-neutral-500">
+          <span className="flex items-center gap-2 font-medium text-ink">
+            <span className="size-2 rounded-full" style={{ background: s.accent }} />
+            {s.name}
+          </span>
+          <span className="h-3 w-px bg-neutral-300" />
+          {s.year}
+        </div>
+        <h3 className="mt-3 text-[28px] leading-[1.1] font-semibold tracking-tight text-balance transition-colors group-hover:text-brand md:text-[36px]">{s.title}</h3>
+        <p className="mt-3 text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">{s.summary}</p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {s.tags.map((t) => (
+            <li key={t} className="rounded-full border border-neutral-200 px-3 py-1 text-[12px] text-neutral-700">
+              {t}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px] font-medium">
+          {/* Stretched link: the whole row opens the case study */}
+          <Link href={`/work/${s.slug}`} aria-label={`Read the ${s.name} case study`} className="inline-flex items-center gap-2 transition-colors after:absolute after:inset-0 after:content-[''] hover:text-brand">
+            Read the case study
+            <span className="flex size-7 items-center justify-center rounded-full bg-neutral-100 transition-all duration-300 group-hover:bg-brand group-hover:text-snow">
+              <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:-rotate-45" />
+            </span>
+          </Link>
+          <a
+            href={s.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Visit the ${s.name} live site`}
+            className="relative z-10 inline-flex items-center gap-1.5 text-neutral-600 transition-colors hover:text-brand"
+          >
+            Live site
+            <ExternalArrow className="size-3.5" />
+          </a>
+        </div>
+      </div>
+    </Reveal>
+  )
+}
+
 export default function WorkPage() {
   const [filter, setFilter] = useState('All')
   const list = filter === 'All' ? projects : projects.filter((p) => categoryOf[p.visual] === filter)
+  const studies = filter === 'All' ? caseStudies : caseStudies.filter((s) => s.category === filter)
 
   return (
     <>
@@ -222,8 +284,12 @@ export default function WorkPage() {
           </div>
 
           <div key={filter} className="mt-10 grid gap-x-6 gap-y-16 md:mt-12 md:grid-cols-2 md:gap-y-20">
+            {studies.map((s) => (
+              <CaseStudyCard key={s.slug} study={s} />
+            ))}
             {list.map((p, i) => (
-              <ProjectCard key={p.slug} project={p} index={i} featured={i === 0 && (filter === 'All' || list.length === 1)} />
+              // An odd count gets one full-width card, so the two-column grid never ends on a gap.
+              <ProjectCard key={p.slug} project={p} index={i} featured={i === 0 && list.length % 2 === 1} />
             ))}
           </div>
         </div>
