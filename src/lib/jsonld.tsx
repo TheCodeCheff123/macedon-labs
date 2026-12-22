@@ -1,5 +1,6 @@
 import type { Article } from '@/data/articles'
 import { SITE_NAME, SITE_URL } from './site'
+import { siteImages } from '@/data/images'
 
 /** Renders structured data as an inline JSON-LD script ("<" escaped so it can't break out). */
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -16,7 +17,7 @@ export function articleJsonLd(a: Article, path: string) {
     description: a.excerpt,
     datePublished: a.date,
     dateModified: a.date,
-    image: absolute(a.image ?? '/og.png'),
+    image: absolute(a.image ?? siteImages.shareImage.src),
     mainEntityOfPage: absolute(path),
     author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: absolute('/brand/logo-color.png') } },

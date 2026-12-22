@@ -4,6 +4,7 @@ import { products } from '@/data/products'
 import { absolute, JsonLd } from '@/lib/jsonld'
 import { SITE_NAME } from '@/lib/site'
 import ProductPage from '@/views/ProductPage'
+import { siteImages } from '@/data/images'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = products.find((x) => x.slug === slug)
   if (!p) return { title: 'Project not found' }
   const url = `/products/${p.slug}`
-  const image = p.gallery?.[0]?.src ?? '/og.png'
+  const image = p.gallery?.[0]?.src ?? siteImages.shareImage.src
   return {
     title: `${p.name} — ${p.tagline}`,
     description: p.summary,

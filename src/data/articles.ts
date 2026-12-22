@@ -11,6 +11,7 @@ export type Block =
   | { t: 'quote'; text: string }
   | { t: 'callout'; title: string; text: string; tone?: 'tip' | 'warn' }
   | { t: 'code'; text: string }
+  | { t: 'image'; src: string; alt: string; caption?: string }
   | { t: 'table'; head: string[]; rows: string[][] }
   /** Side-by-side "what happens without / with" timeline */
   | { t: 'timeline'; labels: [string, string]; items: { when: string; title: string; without: string; with: string }[] }
@@ -37,11 +38,16 @@ export type Article = {
   cover: Cover
   blocks: Block[]
   featured?: boolean
+  /** Kept out of the site until it is published */
+  draft?: boolean
   /** Optional artwork used instead of the generated cover */
   image?: string
   /** Part of a multi-article series */
   series?: { id: string; part: number }
 }
+
+/** Everything that isn't a draft, newest first. */
+export const published = (list: Article[]) => list.filter((a) => !a.draft).sort((a, b) => b.date.localeCompare(a.date))
 
 export type Collection = 'blog' | 'security'
 
@@ -66,6 +72,8 @@ const blockText = (b: Block): string => {
       return [...b.head, ...b.rows.flat()].join(' ')
     case 'timeline':
       return b.items.map((i) => `${i.title} ${i.without} ${i.with}`).join(' ')
+    case 'image':
+      return b.caption ?? ''
     case 'series':
       return ''
     default:

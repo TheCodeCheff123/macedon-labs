@@ -13,6 +13,7 @@ const shortTitle = (t: string) => t.replace(/^Part \d+ — /, '').split(':')[0]
 export default function SeriesSpotlight({ variant = 'home' }: { variant?: 'home' | 'page' }) {
   const intro = seriesArticles[0]
   const parts = seriesArticles.slice(1)
+  if (!intro) return null
   const href = (slug: string) => `${collectionPath.security}/${slug}`
 
   return (

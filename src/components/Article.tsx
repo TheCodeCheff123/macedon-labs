@@ -40,7 +40,7 @@ export function Rich({ text }: { text: string }) {
           )
         const link = p.match(linkPattern)
         if (link && safeHref(link[2])) {
-          const cls = 'font-medium text-brand underline decoration-brand/35 dark:text-brand-200 underline-offset-4 transition-colors hover:decoration-brand'
+          const cls = 'font-medium text-brand underline decoration-brand/35 dark:text-brand-700 underline-offset-4 transition-colors hover:decoration-brand'
           if (link[2].startsWith('/')) return <Link key={i} href={link[2]} className={cls}>{link[1]}</Link>
           return (
             <a key={i} href={link[2]} target={link[2].startsWith('http') ? '_blank' : undefined} rel="noreferrer" className={cls}>
@@ -311,6 +311,13 @@ function BlockView({ b, currentSlug }: { b: Block; currentSlug?: string }) {
             ))}
           </ol>
         </div>
+      )
+    case 'image':
+      return (
+        <figure className="my-8">
+          <img src={b.src} alt={b.alt} loading="lazy" className="w-full rounded-2xl" />
+          {b.caption && <figcaption className="mt-3 text-center text-[14px] text-neutral-500">{b.caption}</figcaption>}
+        </figure>
       )
     case 'series':
       return <SeriesNav currentSlug={currentSlug} />

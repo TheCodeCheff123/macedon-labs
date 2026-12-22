@@ -1,3 +1,5 @@
+import { siteImages } from './images'
+
 // Images are self-hosted in public/images.
 const BASE = `/images`
 export const asset = (path: string) => `${BASE}/${path}`
@@ -20,9 +22,9 @@ export const socials = {
 const brandFile = (f: string) => `/brand/${f}`
 export const brand = {
   /** Purple icon + dark wordmark — for light backgrounds */
-  logo: brandFile('logo-color.png'),
+  logo: siteImages.logo.src,
   /** Purple icon + white wordmark — for dark backgrounds */
-  logoOnDark: brandFile('logo-color-on-dark.png'),
+  logoOnDark: siteImages.logoOnDark.src,
   logoWhite: brandFile('logo-white.png'),
   logoDark: brandFile('logo-dark.png'),
   icon: brandFile('icon.png'),
@@ -38,23 +40,23 @@ export const assets = {
   heroBackground: asset('66ca9d98a2-6a7c6824fb1995226c15782a_Hero-Background.svg'),
   /** Workflow cards in flow order: Plan → Fit Check → Finalise → Review → Onboarding → Team → Design Begin */
   heroCards: [
-    asset('d506742256-6a7c6824fb1995226c15782b_Card-1.svg'),
-    asset('2d4c3b4347-6a7c6824fb1995226c15782c_Card-2.svg'),
-    asset('a95e2cef77-6a7c6824fb1995226c15782d_Card-3-1-.svg'),
-    asset('de6d873754-6a7c6824fb1995226c15782e_card-4.webp'),
-    asset('8853a0ce46-6a7c6824fb1995226c15782f_card-5.svg'),
-    asset('26ab7990ad-6a7c6824fb1995226c157830_card-6.webp'),
-    asset('03863f36ba-6a7c6824fb1995226c157831_card-7.svg'),
+    siteImages.heroCard1.src,
+    siteImages.heroCard2.src,
+    siteImages.heroCard3.src,
+    siteImages.heroCard4.src,
+    siteImages.heroCard5.src,
+    siteImages.heroCard6.src,
+    siteImages.heroCard7.src,
   ],
-  star: asset('6e0ecba3f9-6a7c6824fb1995226c15780f_Shape-3-1.webp'),
-  glare: asset('de041bb851-6a7c6824fb1995226c15780b_Glare-1-1.webp'),
-  loader: asset('cffaa90f46-6a7c6824fb1995226c157805_Loader-1.webp'),
-  profile: asset('10ec7b5684-6a7c6824fb1995226c157802_Profile-1.webp'),
-  flower: asset('659bceff1c-6a7c6824fb1995226c157803_Shape-17-1.webp'),
-  molecule: asset('0bda77c757-6a7c6824fb1995226c1577eb_Shape-2-1.webp'),
+  star: siteImages.star.src,
+  glare: siteImages.glare.src,
+  loader: siteImages.loader.src,
+  profile: siteImages.profile.src,
+  flower: siteImages.flower.src,
+  molecule: siteImages.molecule.src,
   gear: asset('c97cc80c3c-6a7c6824fb1995226c1577ec_Shape-1-9.webp'),
-  ctaGrid: asset('0f3836d638-6a7c6824fb1995226c1577ed_Frame-2147228151.svg'),
-  clover: asset('d57f3bf38b-6a7c6824fb1995226c1577ea_Shape-18-1.webp'),
+  ctaGrid: siteImages.ctaGrid.src,
+  clover: siteImages.clover.src,
 }
 
 /**

@@ -42,14 +42,19 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 | `src/app/sitemap.ts`, `robots.ts` | Generated `/sitemap.xml` and `/robots.txt`. |
 | `src/views/` | The page bodies (shared by the routes). |
 | `src/components/` | Sections and UI pieces. |
-| `src/data/` | All content: copy, plans, products, blog and security articles. |
+| `content/` | Posts, products, case studies and image choices, as JSON. |
+| `src/data/` | Site copy and plans, and the types that describe `content/`. |
 | `src/lib/site.ts` | Site URL, name and default description. |
 | `public/` | Images, brand files, `og.png` (default share image). |
 
 ## Adding content
 
-- **Blog article:** add an entry to `src/data/blog.ts`.
-- **Security guide:** add an entry to `src/data/security.ts` (or `series.ts` for the series).
-- **Product:** add an entry to `src/data/products.ts`, with screenshots in `public/products/`.
+Posts, products, case studies and replaceable images live in `content/*.json`. The studio (`src/studio`, with its server in
+`functions/api/studio`) edits these files by committing to `main`, so **pull before you edit them by hand**. It needs two secrets in
+Cloudflare Pages, `STUDIO_PASSWORD` and `GITHUB_TOKEN` (fine-grained, this repo only, Contents: Read and write). Never commit either.
+
+- **Blog article:** add an entry to `content/blog.json`.
+- **Security guide:** add an entry to `content/security.json` (series parts also have a `series` field).
+- **Product:** add an entry to `content/products.json`, with screenshots in `public/products/`.
 
 New entries automatically get their own page, are prerendered at build time, and appear in the sitemap.

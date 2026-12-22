@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
-import Footer from '@/components/Footer'
-import Header from '@/components/Header'
-import Snowfall from '@/components/Snowfall'
 import { themeInitScript } from '@/components/ThemeToggle'
 import { CONTACT_EMAIL, socials } from '@/data/content'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site'
+import { siteImages } from '@/data/images'
 import './globals.css'
 
 // Self-hosted at build time: no requests to Google from visitors' browsers.
@@ -29,13 +27,13 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     url: '/',
     locale: 'en_US',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: `${SITE_NAME} — ${SITE_TAGLINE}` }],
+    images: [{ url: siteImages.shareImage.src, alt: `${SITE_NAME} — ${SITE_TAGLINE}` }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
-    images: ['/og.png'],
+    images: [siteImages.shareImage.src],
   },
   icons: {
     icon: '/favicon.png',
@@ -79,10 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           // JSON-LD must be inlined; escape "<" so content can never close the script tag.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c') }}
         />
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <Snowfall />
+        {children}
       </body>
     </html>
   )

@@ -1,8 +1,10 @@
 import Link from 'next/link'
+import SiteShell from '@/components/SiteShell'
 import { BrandMark } from '@/components/ui'
 
 export default function NotFound() {
   return (
+    <SiteShell>
     <section className="container-page flex flex-col items-center py-28 text-center md:py-36">
       <BrandMark className="w-16" />
       <h1 className="heading-lg mt-6">We couldn’t find that page.</h1>
@@ -18,5 +20,6 @@ export default function NotFound() {
         </Link>
       </div>
     </section>
+    </SiteShell>
   )
 }

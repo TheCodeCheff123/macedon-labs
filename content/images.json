@@ -1,0 +1,102 @@
+{
+  "logo": {
+    "label": "Logo (light mode)",
+    "where": "Top of every page",
+    "src": "/brand/logo-color.png"
+  },
+  "logoOnDark": {
+    "label": "Logo (dark mode)",
+    "where": "Top of every page in dark mode, and the footer",
+    "src": "/brand/logo-color-on-dark.png"
+  },
+  "shareImage": {
+    "label": "Share preview",
+    "where": "Shown when someone shares a link to the site",
+    "src": "/og.png"
+  },
+  "profile": {
+    "label": "Profile photo",
+    "where": "Home page: how it works, and reviews",
+    "src": "/images/10ec7b5684-6a7c6824fb1995226c157802_Profile-1.webp"
+  },
+  "seriesArtwork": {
+    "label": "Security series artwork",
+    "where": "Shipping Without a Shield articles",
+    "src": "/series/shipping-without-a-shield.webp"
+  },
+  "seriesThumb": {
+    "label": "Security series thumbnail",
+    "where": "Home page and Breach to Patch",
+    "src": "/series/shipping-without-a-shield-sm.webp"
+  },
+  "molecule": {
+    "label": "Purple molecule",
+    "where": "Our Work heading and the call-to-action panel",
+    "src": "/images/0bda77c757-6a7c6824fb1995226c1577eb_Shape-2-1.webp"
+  },
+  "star": {
+    "label": "Star shape",
+    "where": "Home page: founder section",
+    "src": "/images/6e0ecba3f9-6a7c6824fb1995226c15780f_Shape-3-1.webp"
+  },
+  "clover": {
+    "label": "Clover shape",
+    "where": "Questions section",
+    "src": "/images/d57f3bf38b-6a7c6824fb1995226c1577ea_Shape-18-1.webp"
+  },
+  "flower": {
+    "label": "Flower shape",
+    "where": "Reviews section (hidden until you have reviews)",
+    "src": "/images/659bceff1c-6a7c6824fb1995226c157803_Shape-17-1.webp"
+  },
+  "loader": {
+    "label": "Loader shape",
+    "where": "Pricing",
+    "src": "/images/cffaa90f46-6a7c6824fb1995226c157805_Loader-1.webp"
+  },
+  "glare": {
+    "label": "Light glare",
+    "where": "Home page: how it works",
+    "src": "/images/de041bb851-6a7c6824fb1995226c15780b_Glare-1-1.webp"
+  },
+  "ctaGrid": {
+    "label": "Grid background",
+    "where": "Call-to-action panel",
+    "src": "/images/0f3836d638-6a7c6824fb1995226c1577ed_Frame-2147228151.svg"
+  },
+  "heroCard1": {
+    "label": "Workflow card 1: Plan",
+    "where": "Diagram under the home page heading",
+    "src": "/images/d506742256-6a7c6824fb1995226c15782b_Card-1.svg"
+  },
+  "heroCard2": {
+    "label": "Workflow card 2: Fit check",
+    "where": "Diagram under the home page heading",
+    "src": "/images/2d4c3b4347-6a7c6824fb1995226c15782c_Card-2.svg"
+  },
+  "heroCard3": {
+    "label": "Workflow card 3: Finalise",
+    "where": "Diagram under the home page heading",
+    "src": "/images/a95e2cef77-6a7c6824fb1995226c15782d_Card-3-1-.svg"
+  },
+  "heroCard4": {
+    "label": "Workflow card 4: Review",
+    "where": "Diagram under the home page heading",
+    "src": "/images/de6d873754-6a7c6824fb1995226c15782e_card-4.webp"
+  },
+  "heroCard5": {
+    "label": "Workflow card 5: Onboarding",
+    "where": "Diagram under the home page heading",
+    "src": "/images/8853a0ce46-6a7c6824fb1995226c15782f_card-5.svg"
+  },
+  "heroCard6": {
+    "label": "Workflow card 6: Team",
+    "where": "Diagram under the home page heading",
+    "src": "/images/26ab7990ad-6a7c6824fb1995226c157830_card-6.webp"
+  },
+  "heroCard7": {
+    "label": "Workflow card 7: Work begins",
+    "where": "Diagram under the home page heading",
+    "src": "/images/03863f36ba-6a7c6824fb1995226c157831_card-7.svg"
+  }
+}
