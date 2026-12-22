@@ -20,9 +20,14 @@ export function partLabel(a: Article) {
   return a.series.part === 0 ? 'Series intro' : `Part ${a.series.part} of ${total}`
 }
 
-/* ---------- Inline text: **bold** and `code` ---------- */
+/* ---------- Inline text: **bold**, `code` and [links](url) ---------- */
+const linkPattern = /^\[([^\]]+)\]\(([^)\s]+)\)$/
+
+/** Only web, email and same-site addresses become links. */
+const safeHref = (href: string) => /^(https?:\/\/|mailto:|\/(?!\/)|#)/i.test(href)
+
 export function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g)
   return (
     <>
       {parts.map((p, i) => {
@@ -33,6 +38,16 @@ export function Rich({ text }: { text: string }) {
               {p.slice(1, -1)}
             </code>
           )
+        const link = p.match(linkPattern)
+        if (link && safeHref(link[2])) {
+          const cls = 'font-medium text-brand underline decoration-brand/35 dark:text-brand-200 underline-offset-4 transition-colors hover:decoration-brand'
+          if (link[2].startsWith('/')) return <Link key={i} href={link[2]} className={cls}>{link[1]}</Link>
+          return (
+            <a key={i} href={link[2]} target={link[2].startsWith('http') ? '_blank' : undefined} rel="noreferrer" className={cls}>
+              {link[1]}
+            </a>
+          )
+        }
         return <Fragment key={i}>{p}</Fragment>
       })}
     </>
@@ -174,9 +189,9 @@ function Callout({ title, children, tone = 'tip' }: { title: string; children: R
   const warn = tone === 'warn'
   return (
     <aside
-      className={`my-8 rounded-2xl border-l-4 p-5 md:p-6 ${warn ? 'border-[#f59e0b] bg-[#fffbeb]' : 'border-brand bg-brand-50'}`}
+      className={`my-8 rounded-2xl border-l-4 p-5 md:p-6 ${warn ? 'border-[#f59e0b] bg-[#fffbeb] dark:bg-[#f59e0b]/10' : 'border-brand bg-brand-50'}`}
     >
-      <p className={`flex items-center gap-2 text-[15px] font-semibold ${warn ? 'text-[#92400e]' : 'text-brand-700'}`}>
+      <p className={`flex items-center gap-2 text-[15px] font-semibold ${warn ? 'text-[#92400e] dark:text-[#fcd34d]' : 'text-brand-700'}`}>
         <span aria-hidden>{warn ? '⚠︎' : '✦'}</span>
         {title}
       </p>
@@ -273,8 +288,8 @@ function BlockView({ b, currentSlug }: { b: Block; currentSlug?: string }) {
         <div className="my-10">
           <div className="mb-4 hidden grid-cols-[110px_1fr_1fr] gap-4 text-[12px] font-semibold tracking-wider uppercase sm:grid">
             <span />
-            <span className="text-[#b91c1c]">✗ {b.labels[0]}</span>
-            <span className="text-[#15803d]">✓ {b.labels[1]}</span>
+            <span className="text-[#b91c1c] dark:text-[#fca5a5]">✗ {b.labels[0]}</span>
+            <span className="text-[#15803d] dark:text-[#86efac]">✓ {b.labels[1]}</span>
           </div>
           <ol className="relative space-y-4 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-px before:bg-neutral-200 sm:before:hidden">
             {b.items.map((it) => (
@@ -284,12 +299,12 @@ function BlockView({ b, currentSlug }: { b: Block; currentSlug?: string }) {
                   <p className="font-mono text-[13px] font-semibold text-brand-700">{it.when}</p>
                   <p className="text-[15px] font-semibold text-ink">{it.title}</p>
                 </div>
-                <div className="rounded-xl border border-[#fecaca] bg-[#fef2f2] p-4 text-[15px] leading-relaxed text-neutral-700">
-                  <p className="mb-1 text-[11px] font-semibold tracking-wider text-[#b91c1c] uppercase sm:hidden">✗ {b.labels[0]}</p>
+                <div className="rounded-xl border border-[#fecaca] bg-[#fef2f2] dark:border-[#ef4444]/30 dark:bg-[#ef4444]/10 p-4 text-[15px] leading-relaxed text-neutral-700">
+                  <p className="mb-1 text-[11px] font-semibold tracking-wider text-[#b91c1c] dark:text-[#fca5a5] uppercase sm:hidden">✗ {b.labels[0]}</p>
                   {it.without}
                 </div>
-                <div className="rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] p-4 text-[15px] leading-relaxed text-neutral-700">
-                  <p className="mb-1 text-[11px] font-semibold tracking-wider text-[#15803d] uppercase sm:hidden">✓ {b.labels[1]}</p>
+                <div className="rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] dark:border-[#22c55e]/30 dark:bg-[#22c55e]/10 p-4 text-[15px] leading-relaxed text-neutral-700">
+                  <p className="mb-1 text-[11px] font-semibold tracking-wider text-[#15803d] dark:text-[#86efac] uppercase sm:hidden">✓ {b.labels[1]}</p>
                   {it.with}
                 </div>
               </li>

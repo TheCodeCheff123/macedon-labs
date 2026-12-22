@@ -1,6 +1,6 @@
 /**
  * Article model shared by the Blog and Breach to Patch.
- * Text supports **bold** and `inline code`.
+ * Text supports **bold**, `inline code` and [links](https://example.com).
  */
 export type Block =
   | { t: 'p'; text: string }
@@ -75,7 +75,7 @@ const blockText = (b: Block): string => {
 
 /** Minutes to read at ~220 words per minute. */
 export function readTime(a: Article) {
-  const words = a.blocks.map(blockText).join(' ').split(/\s+/).length
+  const words = a.blocks.map(blockText).join(' ').replace(/\]\([^)]*\)/g, ']').split(/\s+/).length
   return Math.max(2, Math.round(words / 220))
 }
 
